@@ -1,0 +1,92 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+const indicators = [
+  ['RD$10,094,594,496.57', 'Inversión en infraestructura durante 2025'],
+  ['17', 'Proyectos concluidos durante 2025'],
+  ['RD$5,220,139,076.96', 'Inversión asociada a proyectos concluidos'],
+  ['530,343', 'Personas beneficiadas'],
+  ['131', 'Proyectos en ejecución al cierre de 2025'],
+  ['3,849', 'Averías atendidas durante 2025'],
+  ['614.76 MM m³', 'Agua producida durante 2025'],
+  ['76 %', 'Índice institucional de potabilidad reportado']
+];
+const managementPhotos = [
+  { src: '/assets/images/obras/obras-gestion-02.webp', alt: 'Equipo institucional monitorea sistemas de infraestructura desde una sala de control', title: 'Monitoreo y seguimiento' },
+  { src: '/assets/images/obras/obras-gestion-04.webp', alt: 'Wellington Arnaud inspecciona una obra junto a personal técnico', title: 'Supervisión en terreno' },
+  { src: '/assets/images/obras/obras-gestion-07.webp', alt: 'Equipo técnico revisa planos y modelos de un proyecto de infraestructura', title: 'Planificación técnica' },
+  { src: '/assets/images/obras/obras-gestion-09.webp', alt: 'Wellington Arnaud inspecciona una estructura de tratamiento de agua', title: 'Control de infraestructura' },
+  { src: '/assets/images/obras/obras-gestion-12.webp', alt: 'Wellington Arnaud recorre una obra de drenaje junto a trabajadores y residentes', title: 'Presencia territorial' },
+  { src: '/assets/images/obras/obras-gestion-15.webp', alt: 'Wellington Arnaud recorre instalaciones de infraestructura hidráulica', title: 'Obras que transforman' }
+];
+const cases = [
+  'Saneamiento del arroyo Gurabo, Santiago',
+  'Acueducto múltiple Miches–Zona Turística',
+  'Acueducto de Navarrete',
+  'Acueducto de Villa Altagracia',
+  'Acueducto San José de Ocoa–Sabana Larga'
+];
+---
+<BaseLayout title="Resultados verificables | Wellington Arnaud" description="Indicadores oficiales, obras emblemáticas y fuentes documentales de la gestión pública de Wellington Arnaud." image="/assets/images/obras/obras-gestion-02.webp">
+  <section class="bg-brand-navy py-20 text-white">
+    <div class="container-site grid items-center gap-10 lg:grid-cols-[1fr_.72fr]">
+      <div class="max-w-4xl">
+        <p class="text-sm font-extrabold uppercase tracking-[.18em] text-white/65">Resultados verificables</p>
+        <h1 class="mt-4 font-display text-4xl font-black tracking-tight sm:text-5xl">Datos oficiales sobre inversión, ejecución y transformación territorial</h1>
+        <p class="mt-6 text-lg text-white/75">Cada cifra se publica con período, fecha de actualización y fuente. Una obra anunciada o licitada nunca se presenta como concluida.</p>
+      </div>
+      <img src="/assets/images/obras/obras-gestion-02.webp" alt="Equipo institucional monitorea sistemas de infraestructura desde una sala de control" class="aspect-[4/3] w-full rounded-2xl object-cover shadow-2xl" />
+    </div>
+  </section>
+
+  <section class="section-shell">
+    <div class="container-site">
+      <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {indicators.map(([value,label]) => (
+          <article class="card p-6">
+            <p class="font-display text-2xl font-black text-brand-blue">{value}</p>
+            <p class="mt-3 font-bold text-brand-navy">{label}</p>
+            <p class="mt-4 text-xs text-brand-ink/55">Fuente maestra: Memoria Institucional 2025 del INAPA.</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-shell bg-brand-mist">
+    <div class="container-site">
+      <p class="eyebrow">Gestión en acción</p>
+      <h2 class="section-title mt-3">Planificación, supervisión y presencia territorial</h2>
+      <div class="mt-9 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        {managementPhotos.map(photo => (
+          <figure class="card overflow-hidden">
+            <img src={photo.src} alt={photo.alt} class="aspect-[4/3] w-full object-cover" loading="lazy" />
+            <figcaption class="p-5 font-display text-lg font-black text-brand-navy">{photo.title}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-shell">
+    <div class="container-site">
+      <p class="eyebrow">Casos emblemáticos</p>
+      <h2 class="section-title mt-3">Obras que transforman territorios</h2>
+      <div class="mt-9 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        {cases.map(title => (
+          <article class="card p-6">
+            <h3 class="font-display text-xl font-black text-brand-navy">{title}</h3>
+            <p class="mt-3 text-sm text-brand-ink/70">La ficha definitiva incorporará problema, solución, ubicación, período, beneficiarios, inversión y documentación de respaldo.</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-shell bg-brand-mist">
+    <div class="container-site max-w-4xl">
+      <p class="eyebrow">Jerarquía documental</p>
+      <h2 class="section-title mt-3">Cómo se respalda cada resultado</h2>
+      <div class="prose-site mt-7"><p>Las cifras globales se sustentan en memorias institucionales, informes de ejecución física y financiera y estados oficiales. Las obras concluidas deben incorporar comunicación de inauguración, ficha técnica, acta de recepción, código SNIP, inversión y población beneficiada. Las obras en ejecución requieren informe de supervisión, avance físico y financiero y cronograma actualizado.</p></div>
+    </div>
+  </section>
+</BaseLayout>

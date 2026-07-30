@@ -1,0 +1,18 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+export async function getStaticPaths() {
+  const posts = await getCollection('noticias', ({data}) => !data.draft);
+  return posts.map(post => ({ params: { slug: post.slug }, props: { post } }));
+}
+const { post } = Astro.props;
+const { Content } = await render(post);
+const formatDate = (date: Date) => new Intl.DateTimeFormat('es-DO', { day:'numeric', month:'long', year:'numeric' }).format(date);
+---
+<BaseLayout title={`${post.data.title} | Wellington Arnaud`} description={post.data.excerpt} image={post.data.image}>
+  <article>
+    <header class="bg-brand-navy py-16 text-white"><div class="container-site max-w-4xl"><p class="text-xs font-extrabold uppercase tracking-wider text-white/60">{post.data.category}</p><h1 class="mt-4 font-display text-3xl font-black tracking-tight sm:text-5xl">{post.data.title}</h1><p class="mt-5 text-white/65">{formatDate(post.data.date)} · {post.data.author}</p></div></header>
+    <div class="container-site max-w-5xl -mt-6"><img src={post.data.image} alt={post.data.imageAlt} class="aspect-[16/8] w-full rounded-2xl object-cover shadow-soft" /></div>
+    <div class="container-site prose-site max-w-4xl py-14"><Content />{post.data.sourceUrl && <p class="mt-10 border-t border-brand-navy/10 pt-6 text-sm"><strong>Fuente:</strong> <a href={post.data.sourceUrl} target="_blank" rel="noreferrer">{post.data.sourceLabel || post.data.sourceUrl}</a></p>}</div>
+  </article>
+</BaseLayout>

@@ -1,0 +1,23 @@
+---
+page: "terminos"
+heroEyebrow: "Uso responsable"
+heroTitle: "Términos de uso"
+heroText: "Estas condiciones organizan el uso de la plataforma, la participación ciudadana y la publicación responsable de contenidos."
+sections:
+  - title: "1. Naturaleza del sitio"
+    text: "La plataforma ofrece información política, biográfica y ciudadana relacionada con Wellington Arnaud, su trayectoria, resultados, visión, actividades y mecanismos de participación."
+  - title: "2. Visión y propuestas"
+    text: "Los contenidos de Visión de País presentan prioridades y líneas de trabajo sujetas a consulta, evaluación y actualización responsable."
+  - title: "3. Participación"
+    text: "El envío de una inscripción o propuesta no implica designación, remuneración, adopción automática ni compromiso de ejecución."
+  - title: "4. Conducta"
+    text: "Los usuarios y colaboradores deberán actuar con respeto, veracidad y protección de la información privada."
+  - title: "5. Exactitud y actualización"
+    text: "Las cifras, obras, actividades y contenidos se actualizan conforme a fuentes y validaciones disponibles."
+  - title: "6. Propiedad intelectual"
+    text: "Los textos, marcas, fotografías y recursos se utilizan conforme a sus autorizaciones y fuentes."
+  - title: "7. Enlaces externos"
+    text: "Los enlaces a redes sociales, medios y YouTube conducen a plataformas con términos y políticas propios."
+  - title: "8. Contacto"
+    text: "Las consultas generales pueden dirigirse a contacto@wellingtonarnaud.com."
+---

@@ -1,0 +1,30 @@
+---
+import { getCollection, getEntry } from 'astro:content';
+const config=await getEntry('configuracion','inicio'); const c=(config?.data ?? {}) as any;
+const indicators=(await getCollection('indicadores',({data})=>!data.draft)).sort((a,b)=>a.data.order-b.data.order).slice(0,4);
+const metricSize=(value:string)=>value.length>=14?'metric-value--long':value.length>=10?'metric-value--medium':'';
+---
+<section class="section-shell bg-brand-mist" aria-labelledby="resultados-title">
+  <div class="container-site">
+    <div class="max-w-4xl">
+      <p class="eyebrow">{c.resultsEyebrow}</p>
+      <h2 id="resultados-title" class="section-title mt-3">{c.resultsTitle}</h2>
+      <p class="mt-5 text-lg text-brand-ink/75">{c.resultsText}</p>
+    </div>
+    <div class="results-metric-grid mt-10">
+      {indicators.map(item => (
+        <a
+          href={`/resultados/indicadores/${item.slug}`}
+          class="card metric-card group flex min-w-0 flex-col overflow-hidden p-5 transition hover:-translate-y-1 hover:border-brand-blue/40 sm:p-6"
+        >
+          <p class:list={["metric-value", metricSize(item.data.value), "font-display font-black text-brand-blue"]}>
+            {item.data.value}
+          </p>
+          <p class="mt-4 font-bold leading-snug text-brand-navy group-hover:text-brand-blue">{item.data.shortLabel}</p>
+          <span class="metric-link mt-auto pt-5 font-extrabold text-brand-blue">Ver resultado →</span>
+        </a>
+      ))}
+    </div>
+    <div class="mt-8"><a href="/resultados" class="btn-secondary">{c.resultsButtonLabel ?? 'Ver resultados verificables'}</a></div>
+  </div>
+</section>

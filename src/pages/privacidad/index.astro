@@ -1,0 +1,9 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getEntry } from 'astro:content';
+const entry=await getEntry('configuracion','privacidad'); const c=(entry?.data ?? {}) as any;
+---
+<BaseLayout title="Política de privacidad | Wellington Arnaud" description="Política de privacidad y tratamiento de datos de la plataforma Wellington Arnaud.">
+  <section class="bg-brand-navy py-16 text-white"><div class="container-site max-w-4xl"><p class="text-sm font-extrabold uppercase tracking-[.18em] text-white/65">{c.heroEyebrow}</p><h1 class="mt-4 font-display text-4xl font-black">{c.heroTitle}</h1><p class="mt-4 text-white/70">{c.heroText}</p></div></section>
+  <section class="section-shell"><article class="container-site prose-site max-w-4xl">{(c.sections ?? []).map((section:any)=><><h2>{section.title}</h2><p>{section.text}</p></>)}</article></section>
+</BaseLayout>

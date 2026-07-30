@@ -1,0 +1,68 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import YouTubeLite from '@/components/YouTubeLite.astro';
+const videos = (await getCollection('videos', ({data}) => !data.draft)).sort((a,b) => b.data.date.valueOf() - a.data.date.valueOf());
+const galleries = (await getCollection('galerias', ({data}) => !data.draft)).sort((a,b) => b.data.date.valueOf() - a.data.date.valueOf());
+---
+<BaseLayout title="Multimedia | Wellington Arnaud" description="Videos oficiales de YouTube y galerías fotográficas de Wellington Arnaud.">
+  <section class="bg-brand-navy py-20 text-white">
+    <div class="container-site">
+      <p class="text-sm font-extrabold uppercase tracking-[.18em] text-white/65">Multimedia</p>
+      <h1 class="mt-4 font-display text-4xl font-black tracking-tight sm:text-5xl">Videos y galerías</h1>
+      <p class="mt-5 max-w-3xl text-lg text-white/72">Banco visual autorizado, clasificado por trayectoria, territorio, obras, comunidades, prensa, actividades y familia.</p>
+    </div>
+  </section>
+
+  <section class="section-shell bg-brand-mist">
+    <div class="container-site">
+      <div class="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+        <div>
+          <p class="eyebrow">Banco visual</p>
+          <h2 class="section-title mt-3">Galerías fotográficas</h2>
+        </div>
+        <p class="max-w-xl text-sm text-brand-ink/65">Las fotografías han sido optimizadas para la web y conservan una descripción accesible. Las ubicaciones o fechas no confirmadas no se atribuyen públicamente.</p>
+      </div>
+      <div class="mt-9 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {galleries.map(g => (
+          <article class="card group overflow-hidden">
+            <a href={`/multimedia/galerias/${g.slug}`} class="block overflow-hidden">
+              <img src={g.data.cover} alt={g.data.coverAlt} class="aspect-[4/3] w-full object-cover transition duration-300 group-hover:scale-[1.025]" loading="lazy" />
+            </a>
+            <div class="p-5">
+              <div class="flex items-center justify-between gap-3">
+                <p class="text-xs font-extrabold uppercase tracking-wider text-brand-red">{g.data.category}</p>
+                <span class="text-xs font-bold text-brand-ink/50">{g.data.images.length} fotos</span>
+              </div>
+              <h3 class="mt-2 font-display text-xl font-black text-brand-navy"><a href={`/multimedia/galerias/${g.slug}`} class="hover:text-brand-blue">{g.data.title}</a></h3>
+              <p class="mt-2 text-sm text-brand-ink/70">{g.data.description}</p>
+              <a href={`/multimedia/galerias/${g.slug}`} class="mt-5 inline-flex font-extrabold text-brand-blue hover:text-brand-blue-dark">Abrir galería →</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-shell">
+    <div class="container-site">
+      <p class="eyebrow">Canal oficial</p>
+      <h2 class="section-title mt-3">Videos de YouTube</h2>
+      {videos.length > 0 ? (
+        <div class="mt-9 grid gap-7 lg:grid-cols-2">
+          {videos.map(video => (
+            <article>
+              <YouTubeLite url={video.data.youtubeUrl} title={video.data.title} thumbnail={video.data.thumbnail}/>
+              <h3 class="mt-4 font-display text-xl font-black text-brand-navy">{video.data.title}</h3>
+              <p class="mt-2 text-sm text-brand-ink/70">{video.data.description}</p>
+            </article>
+          ))}
+        </div>
+      ) : (
+        <div class="card mt-9 p-7">
+          <p class="font-bold text-brand-navy">Los videos recibidos están clasificados, pero deben publicarse primero en el canal oficial de YouTube. Luego se incorporan desde el CMS mediante su URL, sin alojar archivos MP4 en la web.</p>
+        </div>
+      )}
+    </div>
+  </section>
+</BaseLayout>

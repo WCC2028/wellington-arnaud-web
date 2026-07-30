@@ -1,0 +1,62 @@
+---
+const path = Astro.url.pathname;
+const nav = [
+  { href: '/', label: 'Inicio' },
+  { href: '/biografia', label: 'Conoce a Wellington' },
+  { href: '/resultados', label: 'Resultados' },
+  { href: '/vision-de-pais', label: 'Visión de País' },
+  { href: '/actualidad', label: 'Actualidad' },
+  { href: '/agenda', label: 'Agenda' },
+  { href: '/multimedia', label: 'Multimedia' }
+];
+---
+<header class="sticky top-0 z-50 border-b border-brand-navy/10 bg-white/95 backdrop-blur">
+  <div class="container-site flex min-h-[88px] items-center justify-between gap-5">
+    <a href="/" class="flex items-center" aria-label="Wellington Arnaud, inicio">
+      <img
+        src="/assets/images/brand/logo-wellington-principal.webp"
+        alt="Wellington Arnaud 2028"
+        class="h-[66px] w-auto max-w-[245px] object-contain sm:h-[72px]"
+      />
+    </a>
+
+    <nav class="hidden items-center gap-1 xl:flex" aria-label="Navegación principal">
+      {nav.map((item) => (
+        <a
+          href={item.href}
+          aria-current={path === item.href || (item.href !== '/' && path.startsWith(item.href)) ? 'page' : undefined}
+          class:list={[
+            'rounded-lg px-3 py-2 text-sm font-bold transition',
+            path === item.href || (item.href !== '/' && path.startsWith(item.href))
+              ? 'bg-brand-sky text-brand-navy'
+              : 'text-brand-ink hover:bg-brand-mist hover:text-brand-blue'
+          ]}
+        >
+          {item.label}
+        </a>
+      ))}
+      <a href="/participa" class="btn-primary ml-2">Únete</a>
+    </nav>
+
+    <button id="menu-toggle" class="rounded-lg border border-brand-navy/15 p-3 text-brand-navy xl:hidden" aria-expanded="false" aria-controls="mobile-menu">
+      <span class="sr-only">Abrir menú</span>
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+
+  <div id="mobile-menu" class="hidden border-t border-brand-navy/10 bg-white xl:hidden">
+    <nav class="container-site grid gap-1 py-4" aria-label="Navegación móvil">
+      {nav.map((item) => <a href={item.href} class="rounded-lg px-4 py-3 font-bold text-brand-navy hover:bg-brand-sky">{item.label}</a>)}
+      <a href="/participa" class="btn-primary mt-2">Únete al equipo</a>
+    </nav>
+  </div>
+</header>
+<script is:inline>
+  const toggle = document.getElementById('menu-toggle');
+  const menu = document.getElementById('mobile-menu');
+  toggle?.addEventListener('click', () => {
+    const open = toggle.getAttribute('aria-expanded') === 'true';
+    toggle.setAttribute('aria-expanded', String(!open));
+    menu?.classList.toggle('hidden');
+  });
+</script>

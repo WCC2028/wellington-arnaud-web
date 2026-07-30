@@ -1,0 +1,71 @@
+---
+import '@/styles/global.css';
+import Header from '@/components/Header.astro';
+import Footer from '@/components/Footer.astro';
+import AccessibilityControls from '@/components/AccessibilityControls.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  image?: string;
+  canonical?: string;
+  noindex?: boolean;
+}
+
+const {
+  title,
+  description,
+  image = '/assets/images/candidato/perfil-principal.webp',
+  canonical = Astro.url.pathname,
+  noindex = false
+} = Astro.props;
+const siteBase = Astro.site ?? new URL(Astro.url.origin);
+const canonicalUrl = new URL(canonical, siteBase);
+const imageUrl = new URL(image, siteBase);
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#082B5C" />
+    {noindex && <meta name="robots" content="noindex,nofollow" />}
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_DO" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={imageUrl} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={imageUrl} />
+    <title>{title}</title>
+    <script type="application/ld+json" set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'Person',
+      name: 'Wellington Arnaud',
+      url: 'https://wellingtonarnaud.com',
+      jobTitle: 'Dirigente político y servidor público',
+      sameAs: [
+        'https://www.instagram.com/wellingtonarnaud/',
+        'https://www.facebook.com/WellingtonArnaudBisono/',
+        'https://x.com/warnaudbisono',
+        'https://www.tiktok.com/@wellington.arnaud',
+        'https://www.youtube.com/@WellingtonArnaud'
+      ]
+    })}></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    <Header />
+    <main id="contenido">
+      <slot />
+    </main>
+    <Footer />
+    <AccessibilityControls />
+  </body>
+</html>

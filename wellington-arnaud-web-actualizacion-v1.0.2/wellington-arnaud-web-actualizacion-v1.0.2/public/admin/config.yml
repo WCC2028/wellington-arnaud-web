@@ -1,0 +1,131 @@
+# PRODUCCIÓN
+# Se requiere un Git Gateway/servicio de identidad propio antes de habilitar el acceso editorial.
+backend:
+  name: git-gateway
+  branch: main
+  squash_merges: true
+
+# Permite probar el CMS localmente con: npm run dev:cms
+local_backend: true
+publish_mode: editorial_workflow
+media_folder: "public/assets/images/uploads"
+public_folder: "/assets/images/uploads"
+site_url: "https://wellingtonarnaud.com"
+display_url: "https://wellingtonarnaud.com"
+logo_url: "/assets/images/brand/logo-wellington-principal.webp"
+locale: "es"
+
+slug:
+  encoding: "ascii"
+  clean_accents: true
+  sanitize_replacement: "-"
+
+collections:
+  - name: "noticias"
+    label: "Noticias"
+    label_singular: "Noticia"
+    folder: "src/content/noticias"
+    create: true
+    extension: "md"
+    format: "frontmatter"
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    summary: "{{title}} · {{date}} · {{category}}"
+    sortable_fields: ["date", "title", "category", "featured", "draft"]
+    view_filters:
+      - { label: "Destacadas", field: "featured", pattern: true }
+      - { label: "Borradores", field: "draft", pattern: true }
+    fields:
+      - { label: "Título", name: "title", widget: "string" }
+      - { label: "Resumen", name: "excerpt", widget: "text", hint: "Máximo recomendado: 180 caracteres." }
+      - { label: "Fecha", name: "date", widget: "datetime", format: "YYYY-MM-DD", time_format: false }
+      - { label: "Autor", name: "author", widget: "string", default: "Equipo de Comunicación" }
+      - label: "Categoría"
+        name: "category"
+        widget: "select"
+        options: ["Gestión y resultados", "Actividad política", "Territorios", "Declaraciones", "Visión de país", "Prensa"]
+      - { label: "Imagen principal", name: "image", widget: "image" }
+      - { label: "Texto alternativo", name: "imageAlt", widget: "string", hint: "Describe la imagen para personas que no pueden verla." }
+      - { label: "Destacada", name: "featured", widget: "boolean", default: false }
+      - { label: "Borrador", name: "draft", widget: "boolean", default: true }
+      - { label: "Nombre de la fuente", name: "sourceLabel", widget: "string", required: false }
+      - { label: "URL de la fuente", name: "sourceUrl", widget: "string", required: false, pattern: ["^https://", "Debe comenzar con https://"] }
+      - { label: "Etiquetas", name: "tags", widget: "list", required: false }
+      - { label: "Contenido", name: "body", widget: "markdown" }
+
+  - name: "galerias"
+    label: "Galería"
+    label_singular: "Galería"
+    folder: "src/content/galerias"
+    create: true
+    extension: "md"
+    format: "frontmatter"
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    fields:
+      - { label: "Título", name: "title", widget: "string" }
+      - { label: "Fecha de publicación", name: "date", widget: "datetime", hint: "Fecha de publicación de la galería; no necesariamente la fecha de captura." }
+      - label: "Categoría"
+        name: "category"
+        widget: "select"
+        options: ["Wellington", "Familia", "Trayectoria", "Territorios", "Gestión y resultados", "Obras", "Comunidades", "Prensa y entrevistas", "Actividades", "Redes sociales", "PRM"]
+      - { label: "Portada", name: "cover", widget: "image" }
+      - { label: "Texto alternativo de portada", name: "coverAlt", widget: "string" }
+      - { label: "Lugar", name: "location", widget: "string", required: false }
+      - { label: "Descripción", name: "description", widget: "text" }
+      - label: "Imágenes"
+        name: "images"
+        widget: "list"
+        fields:
+          - { label: "Archivo", name: "src", widget: "image" }
+          - { label: "Texto alternativo", name: "alt", widget: "string" }
+          - { label: "Leyenda", name: "caption", widget: "string", required: false }
+          - { label: "Fotógrafo", name: "photographer", widget: "string", required: false }
+      - { label: "Borrador", name: "draft", widget: "boolean", default: true }
+      - { label: "Notas internas", name: "body", widget: "markdown", required: false }
+
+  - name: "videos"
+    label: "Videos de YouTube"
+    label_singular: "Video"
+    folder: "src/content/videos"
+    create: true
+    extension: "md"
+    format: "frontmatter"
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    fields:
+      - { label: "Título", name: "title", widget: "string" }
+      - { label: "Descripción", name: "description", widget: "text" }
+      - { label: "URL oficial de YouTube", name: "youtubeUrl", widget: "string", pattern: ["^https://(www\\.)?(youtube\\.com|youtu\\.be)/", "Debe ser una URL válida de YouTube"] }
+      - { label: "Miniatura opcional", name: "thumbnail", widget: "image", required: false }
+      - label: "Categoría"
+        name: "category"
+        widget: "select"
+        options: ["Trayectoria", "Resultados", "Obras", "Visión de futuro", "Discursos", "Entrevistas"]
+      - { label: "Fecha", name: "date", widget: "datetime" }
+      - { label: "Video destacado", name: "featured", widget: "boolean", default: false }
+      - { label: "Borrador", name: "draft", widget: "boolean", default: true }
+      - { label: "Notas internas", name: "body", widget: "markdown", required: false }
+
+  - name: "eventos"
+    label: "Agenda / Eventos"
+    label_singular: "Evento"
+    folder: "src/content/eventos"
+    create: true
+    extension: "md"
+    format: "frontmatter"
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    fields:
+      - { label: "Título", name: "title", widget: "string" }
+      - { label: "Resumen", name: "summary", widget: "text" }
+      - { label: "Fecha y hora de inicio", name: "startDate", widget: "datetime" }
+      - { label: "Fecha y hora de cierre", name: "endDate", widget: "datetime", required: false }
+      - { label: "Provincia", name: "province", widget: "string" }
+      - { label: "Municipio", name: "municipality", widget: "string" }
+      - { label: "Recinto", name: "venue", widget: "string", required: false }
+      - { label: "Dirección", name: "address", widget: "string", required: false }
+      - { label: "Publicar ubicación exacta", name: "locationPublic", widget: "boolean", default: false }
+      - { label: "Formato", name: "format", widget: "select", options: ["Presencial", "Virtual", "Híbrido"] }
+      - { label: "Estado", name: "status", widget: "select", options: ["Abierto", "Con inscripción", "Por invitación", "Completo", "Cancelado", "Reprogramado"] }
+      - { label: "Enlace de inscripción", name: "registrationUrl", widget: "string", required: false }
+      - { label: "Enlace de calendario", name: "calendarUrl", widget: "string", required: false }
+      - { label: "Imagen", name: "image", widget: "image", required: false }
+      - { label: "Borrador", name: "draft", widget: "boolean", default: true }
+      - { label: "Descripción ampliada", name: "body", widget: "markdown", required: false }

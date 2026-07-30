@@ -1,0 +1,9 @@
+---
+import {getCollection,render} from 'astro:content'; import BaseLayout from '@/layouts/BaseLayout.astro';
+export async function getStaticPaths(){const items=await getCollection('indicadores',({data})=>!data.draft);return items.map(item=>({params:{slug:item.slug},props:{item}}))}
+const {item}=Astro.props; const {Content}=await render(item);
+---
+<BaseLayout title={`${item.data.title} | Resultados | Wellington Arnaud`} description={item.data.summary} image={item.data.image}>
+<section class="bg-brand-navy py-16 text-white"><div class="container-site grid items-center gap-10 lg:grid-cols-[1fr_.72fr]"><div><a href="/resultados" class="text-sm font-extrabold text-white/70 hover:text-white">← Volver a Resultados</a><p class="mt-8 text-xs font-extrabold uppercase tracking-[.18em] text-white/60">Indicador · {item.data.period}</p><p class="metric-hero-value mt-4 font-display font-black tracking-tight">{item.data.value}</p><h1 class="mt-4 font-display text-3xl font-black sm:text-4xl">{item.data.title}</h1><p class="mt-6 max-w-3xl text-lg text-white/75">{item.data.summary}</p></div><img src={item.data.image} alt={item.data.imageAlt} class="aspect-[4/3] w-full rounded-2xl object-cover shadow-2xl"/></div></section>
+<section class="section-shell"><div class="container-site grid gap-12 lg:grid-cols-[1fr_.7fr]"><article class="prose-site"><Content/></article><aside class="space-y-5"><div class="card p-7"><p class="eyebrow">Dato completo</p>{item.data.exactValue?<p class="mt-4 break-words font-display text-2xl font-black text-brand-navy">{item.data.exactValue}</p>:<p class="mt-4 font-display text-3xl font-black text-brand-navy">{item.data.value}</p>}<p class="mt-3 text-sm text-brand-ink/65">Período: {item.data.period}</p></div></aside></div></section>
+</BaseLayout>

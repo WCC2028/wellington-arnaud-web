@@ -1,0 +1,6 @@
+---
+import { getEntry } from 'astro:content';
+const config=await getEntry('configuracion','inicio'); const c=(config?.data ?? {}) as any;
+const photos=(c.territoryPhotos ?? []).slice(0,5);
+---
+<section class="section-shell bg-brand-mist" aria-labelledby="territorio-title"><div class="container-site"><div class="flex flex-col justify-between gap-5 md:flex-row md:items-end"><div class="max-w-3xl"><p class="eyebrow">{c.territoryEyebrow}</p><h2 id="territorio-title" class="section-title mt-3">{c.territoryTitle}</h2><p class="mt-5 text-lg text-brand-ink/72">{c.territoryText}</p></div><a href="/multimedia" class="btn-ghost">{c.territoryButtonLabel}</a></div><div class="territory-collage mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{photos.map((photo:any,index:number)=><a href="/multimedia" class:list={['group overflow-hidden rounded-2xl bg-white shadow-soft',index===1?'lg:row-span-2':'']}><img src={photo.src} alt={photo.alt} class:list={['w-full object-cover transition duration-300 group-hover:scale-[1.03]',index===1?'h-full min-h-[430px]':'aspect-[4/3]']} loading="lazy"/></a>)}</div></div></section>

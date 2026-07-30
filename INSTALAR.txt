@@ -1,0 +1,4 @@
+1. Copie la carpeta public dentro de C:\Wellington-Arnaud-Web
+2. Confirme reemplazar/combinar cuando Windows lo solicite.
+3. Ejecute: npm run dev:cms
+4. Abra: http://localhost:4321/admin

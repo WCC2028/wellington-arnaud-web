@@ -1,0 +1,12 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getEntry } from 'astro:content';
+const entry=await getEntry('configuracion','contacto'); const c=(entry?.data ?? {}) as any;
+---
+<BaseLayout title="Contacto | Wellington Arnaud" description="Canales oficiales para contacto, prensa, propuestas, organización y privacidad del proyecto Wellington Arnaud.">
+  <section class="bg-brand-navy py-20 text-white"><div class="container-site max-w-4xl"><p class="text-sm font-extrabold uppercase tracking-[.18em] text-white/65">{c.heroEyebrow}</p><h1 class="mt-4 font-display text-4xl font-black tracking-tight sm:text-5xl">{c.heroTitle}</h1><p class="mt-5 text-lg text-white/70">{c.heroText}</p></div></section>
+  <section class="section-shell"><div class="container-site grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+    {(c.channels ?? []).map((channel:any)=><article class="card p-7"><p class="eyebrow">{channel.eyebrow}</p><h2 class="mt-3 font-display text-xl font-black text-brand-navy">{channel.title}</h2><a href={`mailto:${channel.email}`} class="mt-5 block break-all font-bold text-brand-blue">{channel.email}</a></article>)}
+    <article class="card p-7"><p class="eyebrow">Participación</p><h2 class="mt-3 font-display text-xl font-black text-brand-navy">{c.participationTitle}</h2><p class="mt-3 text-sm text-brand-ink/70">{c.participationText}</p><a href="/participa" class="btn-primary mt-5">{c.participationButton}</a></article>
+  </div></section>
+</BaseLayout>

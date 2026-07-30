@@ -1,0 +1,21 @@
+ACTUALIZACIÓN WELLINGTON ARNAUD WEB 1.0.4
+
+Cambios incluidos:
+- Logo principal más grande y legible en el encabezado.
+- Marca de agua sutil del mismo logo en el área textual de la portada.
+- Adaptación responsive: la marca de agua se oculta en pantallas pequeñas.
+- Respaldo automático de los archivos sustituidos.
+
+APLICACIÓN AUTOMÁTICA
+1. Detén el servidor con Ctrl + C.
+2. Descomprime este archivo.
+3. Abre PowerShell dentro de la carpeta descomprimida.
+4. Ejecuta:
+   powershell -ExecutionPolicy Bypass -File .\APLICAR-ACTUALIZACION.ps1
+5. Inicia nuevamente:
+   cd C:\Wellington-Arnaud-Web
+   npm run dev:cms
+6. Revisa:
+   http://localhost:4321
+
+No es necesario ejecutar npm install: no se añadieron dependencias.

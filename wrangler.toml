@@ -1,0 +1,7 @@
+name = "wellington-arnaud-web"
+compatibility_date = "2026-07-01"
+pages_build_output_dir = "dist"
+
+[vars]
+ALLOW_DEMO_SUBMISSIONS = "false"
+ALLOWED_ORIGIN = "https://wellingtonarnaud.com"

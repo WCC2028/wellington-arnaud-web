@@ -1,0 +1,58 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getEntry } from 'astro:content';
+const participaConfig = await getEntry('configuracion','participa');
+const participa = (participaConfig?.data ?? {}) as any;
+const endpoint = import.meta.env.PUBLIC_FORMS_ENDPOINT || '/api/participa';
+const turnstileKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '1x00000000000000000000AA';
+const localPreview = import.meta.env.DEV;
+---
+<BaseLayout title="Únete al equipo | Wellington Arnaud" description="Participa como voluntario, colaborador territorial, profesional, joven, mujer o activista digital responsable.">
+  <section class="bg-brand-navy py-20 text-white"><div class="container-site max-w-4xl"><p class="text-sm font-extrabold uppercase tracking-[.18em] text-white/65">{participa.heroEyebrow}</p><h1 class="mt-4 font-display text-4xl font-black tracking-tight sm:text-5xl">{participa.heroTitle}</h1><p class="mt-6 text-lg text-white/75">{participa.heroText}</p></div></section>
+
+  <section class="section-shell bg-brand-mist"><div class="container-site grid gap-5 sm:grid-cols-2 lg:grid-cols-4">{(participa.highlights ?? []).map((item:any)=><article class="card p-6"><h2 class="font-display text-xl font-black text-brand-navy">{item.title}</h2><p class="mt-3 text-sm text-brand-ink/70">{item.text}</p></article>)}</div></section>
+
+  <section id="propuesta" class="section-shell scroll-mt-28">
+    <div class="container-site grid gap-12 lg:grid-cols-[.72fr_1.28fr]">
+      <aside><p class="eyebrow">{participa.formEyebrow}</p><h2 class="section-title mt-3">{participa.formTitle}</h2><p class="mt-6 text-lg text-brand-ink/75">{participa.formText}</p><div class="card mt-7 p-5"><p class="text-sm text-brand-ink/70"><strong class="text-brand-navy">Importante:</strong> no se solicitan cédula completa, documentos personales, información financiera, religión, salud ni datos de familiares en esta inscripción inicial.</p></div>
+      </aside>
+      <div class="card p-6 sm:p-8">
+        <form id="participation-form" action={endpoint} method="post" class="grid gap-5" novalidate data-local-preview={String(localPreview)}>
+          <div class="grid gap-5 sm:grid-cols-2"><label class="grid gap-2 text-sm font-bold text-brand-navy">Nombre<input name="firstName" required autocomplete="given-name" class="form-field" /></label><label class="grid gap-2 text-sm font-bold text-brand-navy">Apellido<input name="lastName" required autocomplete="family-name" class="form-field" /></label></div>
+          <div class="grid gap-5 sm:grid-cols-2"><label class="grid gap-2 text-sm font-bold text-brand-navy">Teléfono o WhatsApp<input name="phone" required inputmode="tel" autocomplete="tel" class="form-field" /></label><label class="grid gap-2 text-sm font-bold text-brand-navy">Correo electrónico <span class="font-normal text-brand-ink/55">(opcional)</span><input name="email" type="email" autocomplete="email" class="form-field" /></label></div>
+          <div class="grid gap-5 sm:grid-cols-2"><label class="grid gap-2 text-sm font-bold text-brand-navy">Provincia<input name="province" required autocomplete="address-level1" class="form-field" /></label><label class="grid gap-2 text-sm font-bold text-brand-navy">Municipio<input name="municipality" required autocomplete="address-level2" class="form-field" /></label></div>
+          <label class="grid gap-2 text-sm font-bold text-brand-navy">Modalidad de participación<select name="participationType" required class="form-field bg-white"><option value="">Selecciona</option><option>Voluntariado general</option><option>Equipo territorial</option><option>Profesionales y técnicos</option><option>Red de jóvenes</option><option>Red de mujeres</option><option>Comunicación digital</option><option>Colaborador comunitario</option><option>Aportes de ideas y propuestas</option></select></label>
+          <label class="grid gap-2 text-sm font-bold text-brand-navy">Mensaje o propuesta <span class="font-normal text-brand-ink/55">(opcional)</span><textarea name="message" rows="5" class="form-field" placeholder="Describe el problema, la comunidad o sector afectado y la solución que propones."></textarea></label>
+          <input type="text" name="website" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
+          <label class="flex gap-3 text-sm text-brand-ink/75"><input type="checkbox" name="consent" required value="yes" class="mt-1" /><span>Acepto el tratamiento de mis datos para gestionar esta solicitud y recibir comunicaciones relacionadas con el proyecto. <a href="/privacidad" class="font-bold text-brand-blue underline">Ver privacidad</a>.</span></label>
+          <label class="flex gap-3 text-sm text-brand-ink/75"><input type="checkbox" name="conduct" required value="yes" class="mt-1" /><span>Acepto un código de conducta basado en respeto, veracidad, no agresión y protección de la información privada.</span></label>
+          {!localPreview && <div class="cf-turnstile" data-sitekey={turnstileKey}></div>}
+          {localPreview && <p class="rounded-xl bg-brand-sky p-4 text-sm font-bold text-brand-navy">Modo local de prueba: se validará el formulario, pero no se enviarán ni almacenarán datos.</p>}
+          <button type="submit" class="btn-primary">Enviar inscripción</button><p id="form-status" class="text-sm font-bold" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+  {!localPreview && <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
+  <script define:vars={{ endpoint }}>
+    const form = document.getElementById('participation-form');
+    const status = document.getElementById('form-status');
+    form?.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (!(form instanceof HTMLFormElement) || !status) return;
+      if (!form.checkValidity()) { form.reportValidity(); status.textContent = 'Completa los campos obligatorios.'; return; }
+      const isLocal = form.dataset.localPreview === 'true';
+      if (isLocal) { status.textContent = 'Prueba local completada correctamente. No se enviaron ni almacenaron datos.'; form.reset(); return; }
+      status.textContent = 'Enviando…';
+      const body = Object.fromEntries(new FormData(form));
+      try {
+        const response = await fetch(endpoint, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.message || 'No fue posible enviar la solicitud.');
+        status.textContent = 'Solicitud recibida correctamente.';
+        form.reset();
+        window.turnstile?.reset();
+      } catch (error) { status.textContent = error instanceof Error ? error.message : 'Ocurrió un error.'; }
+    });
+  </script>
+</BaseLayout>

@@ -1,0 +1,212 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --font-scale: 1;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: calc(16px * var(--font-scale));
+}
+
+body {
+  margin: 0;
+  background: #fff;
+  color: #122033;
+  font-family: Inter, Arial, sans-serif;
+  line-height: 1.65;
+  text-rendering: optimizeLegibility;
+}
+
+body.high-contrast {
+  filter: contrast(1.18);
+}
+
+body.reduce-motion *,
+body.reduce-motion *::before,
+body.reduce-motion *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  scroll-behavior: auto !important;
+  transition-duration: 0.001ms !important;
+}
+
+::selection {
+  background: #0057B8;
+  color: white;
+}
+
+:focus-visible {
+  outline: 3px solid #D71920;
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: fixed;
+  left: 1rem;
+  top: -5rem;
+  z-index: 1000;
+  background: white;
+  color: #082B5C;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  box-shadow: 0 8px 30px rgba(0,0,0,.2);
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+.container-site {
+  width: min(1180px, calc(100% - 2rem));
+  margin-inline: auto;
+}
+
+.section-shell {
+  padding-block: clamp(4rem, 7vw, 7rem);
+}
+
+.section-title {
+  font-family: Montserrat, Inter, Arial, sans-serif;
+  font-size: clamp(2rem, 4vw, 3.25rem);
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  font-weight: 800;
+  color: #082B5C;
+}
+
+.eyebrow {
+  font-size: .78rem;
+  text-transform: uppercase;
+  letter-spacing: .17em;
+  font-weight: 800;
+  color: #D71920;
+}
+
+.btn-primary,
+.btn-secondary,
+.btn-ghost {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  border-radius: .75rem;
+  padding: .8rem 1.15rem;
+  font-weight: 800;
+  transition: transform .2s ease, background-color .2s ease, color .2s ease;
+}
+
+.btn-primary {
+  background: #D71920;
+  color: white;
+}
+.btn-primary:hover { background: #A81218; transform: translateY(-1px); }
+.btn-secondary { background: #0057B8; color: white; }
+.btn-secondary:hover { background: #003C80; transform: translateY(-1px); }
+.btn-ghost { border: 1px solid rgba(8,43,92,.22); color: #082B5C; background: white; }
+.btn-ghost:hover { border-color: #0057B8; background: #EAF3FF; }
+
+.card {
+  border: 1px solid rgba(8,43,92,.1);
+  background: white;
+  border-radius: 1rem;
+  box-shadow: 0 18px 45px rgba(8,43,92,.08);
+}
+
+.prose-site h2,
+.prose-site h3 {
+  font-family: Montserrat, Inter, Arial, sans-serif;
+  color: #082B5C;
+  font-weight: 800;
+  line-height: 1.18;
+  margin-top: 2rem;
+}
+.prose-site h2 { font-size: clamp(1.7rem, 3vw, 2.35rem); }
+.prose-site h3 { font-size: clamp(1.3rem, 2vw, 1.65rem); }
+.prose-site p, .prose-site li { max-width: 75ch; }
+.prose-site a { color: #0057B8; text-decoration: underline; }
+
+
+.hero-watermark {
+  position: absolute;
+  left: 43%;
+  top: 49%;
+  z-index: 0;
+  display: none;
+  width: clamp(430px, 44vw, 650px);
+  max-width: none;
+  transform: translate(-50%, -50%);
+  opacity: .052;
+  pointer-events: none;
+  user-select: none;
+  mix-blend-mode: screen;
+}
+
+@media (min-width: 1024px) {
+  .hero-watermark { display: block; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+  }
+}
+
+
+.metric-value {
+  font-size: clamp(1.3rem, 2.05vw, 2rem);
+}
+
+.metric-card {
+  container-type: inline-size;
+}
+
+.form-field {
+  width: 100%;
+  border-radius: .75rem;
+  border: 1px solid rgba(8,43,92,.2);
+  padding: .75rem 1rem;
+  font-weight: 400;
+  color: #122033;
+}
+.form-field:focus {
+  border-color: #0057B8;
+  box-shadow: 0 0 0 3px rgba(0,87,184,.12);
+  outline: none;
+}
+
+.news-filter,
+.gallery-filter {
+  border: 1px solid rgba(8,43,92,.16);
+  border-radius: 999px;
+  background: white;
+  color: #082B5C;
+  padding: .55rem .85rem;
+  font-size: .78rem;
+  line-height: 1.2;
+  font-weight: 800;
+  transition: background-color .2s ease, color .2s ease, border-color .2s ease;
+}
+.news-filter:hover,
+.gallery-filter:hover,
+.news-filter.is-active,
+.gallery-filter.is-active {
+  background: #0057B8;
+  border-color: #0057B8;
+  color: white;
+}
+
+.prose-site blockquote {
+  max-width: 75ch;
+}
+
+@container (max-width: 240px) {
+  .metric-value { font-size: 1.15rem; }
+}

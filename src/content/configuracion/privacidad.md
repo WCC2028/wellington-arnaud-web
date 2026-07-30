@@ -1,0 +1,23 @@
+---
+page: "privacidad"
+heroEyebrow: "Transparencia digital"
+heroTitle: "Política de privacidad"
+heroText: "Conoce cómo se recopilan, utilizan y protegen los datos enviados a través de los canales digitales del proyecto."
+sections:
+  - title: "1. Alcance"
+    text: "Esta política describe cómo se recopilan, utilizan, protegen y eliminan los datos enviados a través de los formularios y canales digitales oficiales del proyecto Wellington Arnaud."
+  - title: "2. Finalidades"
+    text: "Los datos podrán utilizarse para gestionar solicitudes de participación, propuestas, actividades, contacto, comunicaciones autorizadas, soporte y organización territorial."
+  - title: "3. Datos recopilados"
+    text: "La inscripción inicial solicita nombre, apellido, teléfono, provincia, municipio, modalidad de participación y consentimientos. El correo, profesión, área de interés y mensaje pueden ser opcionales según el formulario."
+  - title: "4. Seguridad y acceso"
+    text: "El acceso se limitará a responsables autorizados según sus funciones. Las consultas, exportaciones, cambios y eliminaciones conservarán trazabilidad y los formularios aplicarán controles de seguridad."
+  - title: "5. Conservación"
+    text: "Los datos se conservarán únicamente durante el período necesario para atender las finalidades informadas, con revisiones periódicas y mecanismos de eliminación o anonimización."
+  - title: "6. Derechos y solicitudes"
+    text: "Las personas podrán solicitar información, corrección, retiro del consentimiento o eliminación mediante privacidad@wellingtonarnaud.com."
+  - title: "7. Menores"
+    text: "Los formularios no están diseñados para recopilar deliberadamente datos personales de menores sin autorización y controles adicionales."
+  - title: "8. Cambios"
+    text: "La política podrá actualizarse cuando cambien los formularios, proveedores, finalidades o requisitos aplicables."
+---

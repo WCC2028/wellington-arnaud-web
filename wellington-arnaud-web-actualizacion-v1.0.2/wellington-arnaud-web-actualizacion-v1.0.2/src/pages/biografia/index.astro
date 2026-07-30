@@ -1,0 +1,68 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+const timeline = [
+  ['2005', 'Presidente de la Juventud Revolucionaria Dominicana'],
+  ['2008', 'Vicepresidente mundial de la IUSY'],
+  ['2010', 'Diputado por el Distrito Nacional'],
+  ['2012', 'Director político nacional de campaña presidencial'],
+  ['2014', 'Miembro fundador del Partido Revolucionario Moderno'],
+  ['2016', 'Reelegido diputado por el Distrito Nacional'],
+  ['2016–2020', 'Presidente de la Comisión Permanente de Desarrollo Humano'],
+  ['2019', 'Precandidato presidencial del PRM'],
+  ['2020', 'Director ejecutivo del INAPA'],
+  ['2024', 'Presidente pro tempore del FOCARD-APS']
+];
+---
+<BaseLayout title="Biografía de Wellington Arnaud" description="Formación, familia, trayectoria política, experiencia legislativa y gestión ejecutiva de Wellington Arnaud.">
+  <section class="bg-brand-navy py-20 text-white">
+    <div class="container-site grid items-center gap-10 lg:grid-cols-[1fr_.65fr]">
+      <div>
+        <p class="text-sm font-extrabold uppercase tracking-[.18em] text-white/65">Conoce a Wellington</p>
+        <h1 class="mt-4 font-display text-4xl font-black tracking-tight sm:text-5xl">Una trayectoria construida con preparación, servicio y resultados</h1>
+        <p class="mt-6 max-w-3xl text-lg text-white/75">Wellington Amín Arnaud Bisonó es abogado, politólogo, dirigente político y servidor público. Su trayectoria reúne liderazgo juvenil, experiencia internacional, diez años de labor legislativa y dirección ejecutiva de una institución pública nacional.</p>
+      </div>
+      <img src="/assets/images/candidato/perfil-02.webp" alt="Wellington Arnaud" class="aspect-[4/5] w-full rounded-2xl object-cover" />
+    </div>
+  </section>
+
+  <section class="section-shell">
+    <div class="container-site grid gap-12 lg:grid-cols-[1fr_.72fr]">
+      <article class="prose-site">
+        <p class="eyebrow">Perfil</p>
+        <h2>Abogado, politólogo y gestor público</h2>
+        <p>Es licenciado en Derecho por la Universidad Católica de Santo Domingo y posee una maestría en Ciencias Políticas por la Universidad Nacional Pedro Henríquez Ureña. Ha complementado su formación mediante seminarios, congresos y encuentros internacionales en Estados Unidos, América del Sur y Europa.</p>
+        <p>Durante diez años representó al Distrito Nacional en la Cámara de Diputados. Presidió la Comisión Permanente de Desarrollo Humano y trabajó en materias relacionadas con políticas sociales, salud, seguridad social, acceso a la información, rendición de cuentas y seguimiento de programas públicos.</p>
+        <p>Desde 2020 dirige el Instituto Nacional de Aguas Potables y Alcantarillados, etapa en la que ha combinado planificación de infraestructura, administración presupuestaria, coordinación técnica, supervisión de obras, relación con comunidades y cooperación internacional.</p>
+        <h2>La familia, su mayor compromiso</h2>
+        <p>Wellington es esposo y padre de tres hijos. En su familia encuentra la inspiración para trabajar por una República Dominicana con mayores oportunidades, mejores servicios públicos y un futuro seguro para las nuevas generaciones.</p>
+        <blockquote class="my-8 border-l-4 border-brand-red bg-brand-mist p-6 font-display text-2xl font-black text-brand-navy">“Sin planificación no hay resultados.”</blockquote>
+      </article>
+      <aside class="card h-fit p-7">
+        <p class="eyebrow">Preparación</p>
+        <h2 class="mt-3 font-display text-2xl font-black text-brand-navy">Credenciales principales</h2>
+        <ul class="mt-5 grid gap-4 text-sm text-brand-ink/75">
+          <li><strong>Licenciatura en Derecho</strong><br />Universidad Católica de Santo Domingo</li>
+          <li><strong>Maestría en Ciencias Políticas</strong><br />Universidad Nacional Pedro Henríquez Ureña</li>
+          <li><strong>Experiencia legislativa</strong><br />Diez años como diputado del Distrito Nacional</li>
+          <li><strong>Experiencia ejecutiva</strong><br />Dirección de una institución pública nacional</li>
+          <li><strong>Liderazgo regional</strong><br />FOCARD-APS</li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section-shell bg-brand-mist">
+    <div class="container-site">
+      <p class="eyebrow">Trayectoria</p>
+      <h2 class="section-title mt-3">Hitos principales</h2>
+      <div class="mt-10 grid gap-4 md:grid-cols-2">
+        {timeline.map(([year, title]) => (
+          <article class="card flex gap-5 p-5">
+            <span class="font-display text-xl font-black text-brand-red">{year}</span>
+            <h3 class="font-display text-lg font-black leading-snug text-brand-navy">{title}</h3>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,423 @@
+backend:
+  name: git-gateway
+  branch: main
+  squash_merges: true
+local_backend: true
+publish_mode: editorial_workflow
+media_folder: "public/assets/images/uploads"
+public_folder: "/assets/images/uploads"
+site_url: "https://wellingtonarnaud.com"
+display_url: "https://wellingtonarnaud.com"
+logo_url: "/assets/images/brand/logo-wellington-principal.webp"
+locale: "es"
+slug:
+  encoding: "ascii"
+  clean_accents: true
+  sanitize_replacement: "-"
+
+collections:
+  - name: "configuracion"
+    label: "Configuración completa del sitio"
+    files:
+      - label: "General, menú y footer"
+        name: "general"
+        file: "src/content/configuracion/general.md"
+        fields:
+          - { label: "Tipo", name: "page", widget: "hidden", default: "general" }
+          - { label: "Nombre del sitio", name: "siteName", widget: "string" }
+          - { label: "Logo", name: "logo", widget: "image" }
+          - { label: "Texto alternativo del logo", name: "logoAlt", widget: "string" }
+          - { label: "Botón Únete", name: "joinLabel", widget: "string" }
+          - { label: "Botón Únete móvil", name: "joinMobileLabel", widget: "string" }
+          - label: "Navegación"
+            name: "navigation"
+            widget: "list"
+            fields:
+              - { label: "Etiqueta", name: "label", widget: "string" }
+              - { label: "URL", name: "url", widget: "string" }
+          - { label: "Mensaje del footer", name: "footerStatement", widget: "text" }
+          - { label: "Línea política del footer", name: "footerPoliticalLine", widget: "text" }
+          - { label: "Correo", name: "contactEmail", widget: "string" }
+          - label: "Redes sociales"
+            name: "socials"
+            widget: "list"
+            fields:
+              - { label: "Red", name: "label", widget: "string" }
+              - { label: "URL", name: "url", widget: "string" }
+      - label: "Página de inicio"
+        name: "inicio"
+        file: "src/content/configuracion/inicio.md"
+        fields:
+          - { label: "Tipo", name: "page", widget: "hidden", default: "inicio" }
+          - { label: "Hero: título línea 1", name: "heroTitleLine1", widget: "string" }
+          - { label: "Hero: título línea 2", name: "heroTitleLine2", widget: "string" }
+          - { label: "Hero: frase", name: "heroLead", widget: "string" }
+          - { label: "Hero: texto", name: "heroText", widget: "text" }
+          - { label: "Hero: imagen", name: "heroImage", widget: "image" }
+          - { label: "Hero: texto alternativo", name: "heroImageAlt", widget: "string" }
+          - { label: "Hero: marca de agua", name: "heroWatermark", widget: "image" }
+          - { label: "Hero: CTA principal", name: "heroPrimaryLabel", widget: "string" }
+          - { label: "Hero: URL principal", name: "heroPrimaryUrl", widget: "string" }
+          - { label: "Hero: CTA secundario", name: "heroSecondaryLabel", widget: "string" }
+          - { label: "Hero: URL secundaria", name: "heroSecondaryUrl", widget: "string" }
+          - { label: "Atributos", name: "attributes", widget: "list" }
+          - { label: "Resultados: antetítulo", name: "resultsEyebrow", widget: "string" }
+          - { label: "Resultados: título", name: "resultsTitle", widget: "string" }
+          - { label: "Resultados: texto", name: "resultsText", widget: "text" }
+          - { label: "Resultados: botón", name: "resultsButtonLabel", widget: "string" }
+          - { label: "Actualidad: antetítulo", name: "newsEyebrow", widget: "string" }
+          - { label: "Actualidad: título", name: "newsTitle", widget: "string" }
+          - { label: "Actualidad: botón", name: "newsButtonLabel", widget: "string" }
+          - { label: "Territorio: antetítulo", name: "territoryEyebrow", widget: "string" }
+          - { label: "Territorio: título", name: "territoryTitle", widget: "string" }
+          - { label: "Territorio: texto", name: "territoryText", widget: "text" }
+          - { label: "Territorio: botón", name: "territoryButtonLabel", widget: "string" }
+          - label: "Fotos de territorio en inicio"
+            name: "territoryPhotos"
+            widget: "list"
+            fields:
+              - { label: "Imagen", name: "src", widget: "image" }
+              - { label: "Texto alternativo", name: "alt", widget: "string" }
+          - { label: "Biografía: antetítulo", name: "bioEyebrow", widget: "string" }
+          - { label: "Biografía: título", name: "bioTitle", widget: "string" }
+          - { label: "Biografía: texto", name: "bioText", widget: "text" }
+          - { label: "Biografía: cita", name: "bioQuote", widget: "string" }
+          - { label: "Biografía: botón", name: "bioButtonLabel", widget: "string" }
+          - { label: "Biografía: imagen", name: "bioImage", widget: "image" }
+          - { label: "Videos: antetítulo", name: "videoEyebrow", widget: "string" }
+          - { label: "Videos: título", name: "videoTitle", widget: "string" }
+          - { label: "Videos: texto", name: "videoText", widget: "text" }
+          - { label: "Videos: botón", name: "videoButtonLabel", widget: "string" }
+          - { label: "Participación: antetítulo", name: "participationEyebrow", widget: "string" }
+          - { label: "Participación: título", name: "participationTitle", widget: "string" }
+          - { label: "Participación: texto", name: "participationText", widget: "text" }
+          - { label: "Participación: CTA", name: "participationPrimaryLabel", widget: "string" }
+          - { label: "Participación: CTA escucha", name: "participationSecondaryLabel", widget: "string" }
+      - label: "Página de resultados"
+        name: "resultados_pagina"
+        file: "src/content/configuracion/resultados.md"
+        fields:
+          - { label: "Tipo", name: "page", widget: "hidden", default: "resultados" }
+          - { label: "Antetítulo", name: "heroEyebrow", widget: "string" }
+          - { label: "Título", name: "heroTitle", widget: "string" }
+          - { label: "Texto", name: "heroText", widget: "text" }
+          - { label: "Imagen", name: "heroImage", widget: "image" }
+          - { label: "Texto alternativo", name: "heroImageAlt", widget: "string" }
+          - { label: "Obras: antetítulo", name: "worksEyebrow", widget: "string" }
+          - { label: "Obras: título", name: "worksTitle", widget: "string" }
+          - { label: "Obras: texto", name: "worksText", widget: "text" }
+      - label: "Página Visión de País"
+        name: "vision_pagina"
+        file: "src/content/configuracion/vision.md"
+        fields:
+          - { label: "Tipo", name: "page", widget: "hidden", default: "vision" }
+          - { label: "Antetítulo", name: "heroEyebrow", widget: "string" }
+          - { label: "Título", name: "heroTitle", widget: "string" }
+          - { label: "Texto", name: "heroText", widget: "text" }
+          - { label: "Escucha: antetítulo", name: "listeningEyebrow", widget: "string" }
+          - { label: "Escucha: título", name: "listeningTitle", widget: "string" }
+          - { label: "Escucha: texto", name: "listeningText", widget: "text" }
+          - { label: "Idea: título", name: "ideaTitle", widget: "string" }
+          - { label: "Idea: texto", name: "ideaText", widget: "text" }
+          - { label: "Idea: nota", name: "ideaNote", widget: "text" }
+          - { label: "Idea: botón", name: "ideaButtonLabel", widget: "string" }
+          - { label: "Idea: URL", name: "ideaButtonUrl", widget: "string" }
+      - label: "Página Agenda"
+        name: "agenda_pagina"
+        file: "src/content/configuracion/agenda.md"
+        fields:
+          - { label: "Tipo", name: "page", widget: "hidden", default: "agenda" }
+          - { label: "Antetítulo", name: "heroEyebrow", widget: "string" }
+          - { label: "Título", name: "heroTitle", widget: "string" }
+          - { label: "Texto", name: "heroText", widget: "text" }
+          - { label: "Título sin eventos", name: "emptyTitle", widget: "string" }
+          - { label: "Texto sin eventos", name: "emptyText", widget: "text" }
+      - label: "Página Participa"
+        name: "participa_pagina"
+        file: "src/content/configuracion/participa.md"
+        fields:
+          - { label: "Tipo", name: "page", widget: "hidden", default: "participa" }
+          - { label: "Antetítulo", name: "heroEyebrow", widget: "string" }
+          - { label: "Título", name: "heroTitle", widget: "string" }
+          - { label: "Texto", name: "heroText", widget: "text" }
+          - { label: "Formulario: antetítulo", name: "formEyebrow", widget: "string" }
+          - { label: "Formulario: título", name: "formTitle", widget: "string" }
+          - { label: "Formulario: texto", name: "formText", widget: "text" }
+          - label: "Bloques de participación"
+            name: "highlights"
+            widget: "list"
+            fields:
+              - { label: "Título", name: "title", widget: "string" }
+              - { label: "Texto", name: "text", widget: "text" }
+      - label: "Página Biografía"
+        name: "biografia_pagina"
+        file: "src/content/configuracion/biografia.md"
+        fields:
+          - { label: "Tipo", name: "page", widget: "hidden", default: "biografia" }
+          - { label: "Antetítulo", name: "heroEyebrow", widget: "string" }
+          - { label: "Título", name: "heroTitle", widget: "string" }
+          - { label: "Texto", name: "heroText", widget: "text" }
+          - { label: "Imagen", name: "heroImage", widget: "image" }
+          - { label: "Texto alternativo", name: "heroImageAlt", widget: "string" }
+          - { label: "Marca de agua", name: "watermark", widget: "image" }
+          - { label: "Título del perfil", name: "profileTitle", widget: "string" }
+          - { label: "Párrafos del perfil", name: "profileParagraphs", widget: "list" }
+          - { label: "Título familia", name: "familyTitle", widget: "string" }
+          - { label: "Texto familia", name: "familyText", widget: "text" }
+          - { label: "Cita", name: "quote", widget: "string" }
+          - { label: "Imagen familiar", name: "familyImage", widget: "image" }
+          - { label: "Texto alternativo familiar", name: "familyImageAlt", widget: "string" }
+          - label: "Credenciales"
+            name: "credentials"
+            widget: "list"
+            fields:
+              - { label: "Título", name: "title", widget: "string" }
+              - { label: "Detalle", name: "detail", widget: "string" }
+          - label: "Experiencia"
+            name: "experience"
+            widget: "list"
+            fields:
+              - { label: "Título", name: "title", widget: "string" }
+              - { label: "Texto", name: "text", widget: "text" }
+          - label: "Línea de tiempo"
+            name: "timeline"
+            widget: "list"
+            fields:
+              - { label: "Año", name: "year", widget: "string" }
+              - { label: "Hito", name: "title", widget: "string" }
+
+      - label: "Página Contacto"
+        name: "contacto_pagina"
+        file: "src/content/configuracion/contacto.md"
+        fields:
+          - { label: "Tipo", name: "page", widget: "hidden", default: "contacto" }
+          - { label: "Antetítulo", name: "heroEyebrow", widget: "string" }
+          - { label: "Título", name: "heroTitle", widget: "string" }
+          - { label: "Texto", name: "heroText", widget: "text" }
+          - label: "Canales"
+            name: "channels"
+            widget: "list"
+            fields:
+              - { label: "Antetítulo", name: "eyebrow", widget: "string" }
+              - { label: "Título", name: "title", widget: "string" }
+              - { label: "Correo", name: "email", widget: "string" }
+          - { label: "Participación: título", name: "participationTitle", widget: "string" }
+          - { label: "Participación: texto", name: "participationText", widget: "text" }
+          - { label: "Participación: botón", name: "participationButton", widget: "string" }
+      - label: "Política de privacidad"
+        name: "privacidad_pagina"
+        file: "src/content/configuracion/privacidad.md"
+        fields:
+          - { label: "Tipo", name: "page", widget: "hidden", default: "privacidad" }
+          - { label: "Antetítulo", name: "heroEyebrow", widget: "string" }
+          - { label: "Título", name: "heroTitle", widget: "string" }
+          - { label: "Texto", name: "heroText", widget: "text" }
+          - label: "Secciones"
+            name: "sections"
+            widget: "list"
+            fields:
+              - { label: "Título", name: "title", widget: "string" }
+              - { label: "Texto", name: "text", widget: "text" }
+      - label: "Términos de uso"
+        name: "terminos_pagina"
+        file: "src/content/configuracion/terminos.md"
+        fields:
+          - { label: "Tipo", name: "page", widget: "hidden", default: "terminos" }
+          - { label: "Antetítulo", name: "heroEyebrow", widget: "string" }
+          - { label: "Título", name: "heroTitle", widget: "string" }
+          - { label: "Texto", name: "heroText", widget: "text" }
+          - label: "Secciones"
+            name: "sections"
+            widget: "list"
+            fields:
+              - { label: "Título", name: "title", widget: "string" }
+              - { label: "Texto", name: "text", widget: "text" }
+
+  - name: "noticias"
+    label: "Noticias"
+    folder: "src/content/noticias"
+    create: true
+    extension: "md"
+    format: "frontmatter"
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    fields:
+      - { label: "Título", name: "title", widget: "string" }
+      - { label: "Resumen", name: "excerpt", widget: "text" }
+      - { label: "Fecha interna", name: "date", widget: "datetime", format: "YYYY-MM-DD", time_format: false }
+      - { label: "Autor", name: "author", widget: "string", default: "Equipo de Comunicación" }
+      - { label: "Categoría", name: "category", widget: "select", options: ["Gestión y resultados","Actividad política","Territorios","Declaraciones","Visión de país","Prensa"] }
+      - { label: "Imagen", name: "image", widget: "image" }
+      - { label: "Texto alternativo", name: "imageAlt", widget: "string" }
+      - { label: "Destacada", name: "featured", widget: "boolean", default: false }
+      - { label: "Borrador", name: "draft", widget: "boolean", default: true }
+      - { label: "Fuente", name: "sourceLabel", widget: "string", required: false }
+      - { label: "URL fuente", name: "sourceUrl", widget: "string", required: false }
+      - { label: "Etiquetas", name: "tags", widget: "list", required: false }
+      - { label: "Contenido", name: "body", widget: "markdown" }
+
+  - name: "indicadores"
+    label: "Indicadores de resultados"
+    folder: "src/content/indicadores"
+    create: true
+    extension: "md"
+    format: "frontmatter"
+    slug: "{{slug}}"
+    fields:
+      - { label: "Orden", name: "order", widget: "number", value_type: "int" }
+      - { label: "Valor visible", name: "value", widget: "string" }
+      - { label: "Valor exacto", name: "exactValue", widget: "string", required: false }
+      - { label: "Título", name: "title", widget: "string" }
+      - { label: "Etiqueta corta", name: "shortLabel", widget: "string" }
+      - { label: "Resumen", name: "summary", widget: "text" }
+      - { label: "Período", name: "period", widget: "string" }
+      - { label: "Imagen", name: "image", widget: "image" }
+      - { label: "Texto alternativo", name: "imageAlt", widget: "string" }
+      - label: "Fuentes"
+        name: "sources"
+        widget: "list"
+        required: false
+        fields:
+          - { label: "Nombre", name: "label", widget: "string" }
+          - { label: "URL", name: "url", widget: "string", required: false }
+      - { label: "Borrador", name: "draft", widget: "boolean", default: true }
+      - { label: "Contenido completo", name: "body", widget: "markdown" }
+
+  - name: "resultados"
+    label: "Obras y casos de resultados"
+    folder: "src/content/resultados"
+    create: true
+    extension: "md"
+    format: "frontmatter"
+    slug: "{{slug}}"
+    fields:
+      - { label: "Orden", name: "order", widget: "number", value_type: "int" }
+      - { label: "Título", name: "title", widget: "string" }
+      - { label: "Título corto", name: "shortTitle", widget: "string" }
+      - { label: "Ubicación", name: "location", widget: "string" }
+      - { label: "Estado", name: "status", widget: "string" }
+      - { label: "Resumen", name: "summary", widget: "text" }
+      - { label: "Imagen principal", name: "image", widget: "image" }
+      - { label: "Texto alternativo", name: "imageAlt", widget: "string" }
+      - label: "Galería"
+        name: "gallery"
+        widget: "list"
+        required: false
+        fields:
+          - { label: "Imagen", name: "src", widget: "image" }
+          - { label: "Texto alternativo", name: "alt", widget: "string" }
+          - { label: "Leyenda", name: "caption", widget: "string", required: false }
+      - label: "Indicadores"
+        name: "metrics"
+        widget: "list"
+        required: false
+        fields:
+          - { label: "Valor", name: "value", widget: "string" }
+          - { label: "Descripción", name: "label", widget: "text" }
+      - { label: "Criterio documental", name: "sourceNote", widget: "text" }
+      - label: "Fuentes"
+        name: "sources"
+        widget: "list"
+        required: false
+        fields:
+          - { label: "Nombre", name: "label", widget: "string" }
+          - { label: "URL", name: "url", widget: "string" }
+      - { label: "Borrador", name: "draft", widget: "boolean", default: true }
+      - { label: "Contenido", name: "body", widget: "markdown" }
+
+  - name: "vision"
+    label: "Visión de País"
+    folder: "src/content/vision"
+    create: false
+    extension: "md"
+    format: "frontmatter"
+    fields:
+      - { label: "Orden", name: "order", widget: "number", value_type: "int" }
+      - { label: "Título corto", name: "title", widget: "string" }
+      - { label: "Título formal", name: "formalTitle", widget: "string" }
+      - { label: "Resumen", name: "excerpt", widget: "text" }
+      - { label: "Propósito", name: "purpose", widget: "text" }
+      - { label: "Mensaje", name: "message", widget: "string" }
+      - { label: "Imagen", name: "image", widget: "image" }
+      - { label: "Texto alternativo", name: "imageAlt", widget: "string" }
+      - { label: "Temas", name: "themes", widget: "list" }
+      - label: "Principios"
+        name: "principles"
+        widget: "list"
+        fields:
+          - { label: "Título", name: "title", widget: "string" }
+          - { label: "Descripción", name: "description", widget: "text" }
+      - label: "Referencias públicas"
+        name: "sources"
+        widget: "list"
+        required: false
+        fields:
+          - { label: "Nombre", name: "label", widget: "string" }
+          - { label: "URL", name: "url", widget: "string" }
+      - { label: "Borrador", name: "draft", widget: "boolean", default: false }
+      - { label: "Lectura completa", name: "body", widget: "markdown" }
+
+  - name: "galerias"
+    label: "Galerías"
+    folder: "src/content/galerias"
+    create: true
+    extension: "md"
+    format: "frontmatter"
+    fields:
+      - { label: "Título", name: "title", widget: "string" }
+      - { label: "Fecha interna", name: "date", widget: "datetime" }
+      - { label: "Categoría", name: "category", widget: "select", options: ["Wellington","Familia","Trayectoria","Territorios","Gestión y resultados","Obras","Comunidades","Prensa y entrevistas","Actividades","Redes sociales","PRM"] }
+      - { label: "Portada", name: "cover", widget: "image" }
+      - { label: "Texto alternativo portada", name: "coverAlt", widget: "string" }
+      - { label: "Lugar", name: "location", widget: "string", required: false }
+      - { label: "Descripción", name: "description", widget: "text" }
+      - label: "Imágenes"
+        name: "images"
+        widget: "list"
+        min: 1
+        fields:
+          - { label: "Archivo", name: "src", widget: "image" }
+          - { label: "Texto alternativo", name: "alt", widget: "string" }
+          - { label: "Leyenda", name: "caption", widget: "string", required: false }
+          - { label: "Fotógrafo", name: "photographer", widget: "string", required: false }
+      - { label: "Borrador", name: "draft", widget: "boolean", default: true }
+      - { label: "Notas", name: "body", widget: "markdown", required: false }
+
+  - name: "videos"
+    label: "Videos de YouTube"
+    folder: "src/content/videos"
+    create: true
+    extension: "md"
+    format: "frontmatter"
+    fields:
+      - { label: "Título", name: "title", widget: "string" }
+      - { label: "Descripción", name: "description", widget: "text" }
+      - { label: "URL oficial", name: "youtubeUrl", widget: "string" }
+      - { label: "Miniatura opcional", name: "thumbnail", widget: "image", required: false }
+      - { label: "Categoría", name: "category", widget: "select", options: ["Trayectoria","Resultados","Obras","Visión de futuro","Discursos","Entrevistas","Territorio"] }
+      - { label: "Fecha interna", name: "date", widget: "datetime" }
+      - { label: "Destacado", name: "featured", widget: "boolean", default: false }
+      - { label: "Borrador", name: "draft", widget: "boolean", default: true }
+
+  - name: "eventos"
+    label: "Agenda / Eventos"
+    folder: "src/content/eventos"
+    create: true
+    extension: "md"
+    format: "frontmatter"
+    fields:
+      - { label: "Título", name: "title", widget: "string" }
+      - { label: "Resumen", name: "summary", widget: "text" }
+      - { label: "Inicio", name: "startDate", widget: "datetime" }
+      - { label: "Cierre", name: "endDate", widget: "datetime", required: false }
+      - { label: "Provincia", name: "province", widget: "string" }
+      - { label: "Municipio", name: "municipality", widget: "string" }
+      - { label: "Recinto", name: "venue", widget: "string", required: false }
+      - { label: "Dirección", name: "address", widget: "string", required: false }
+      - { label: "Publicar ubicación exacta", name: "locationPublic", widget: "boolean", default: false }
+      - { label: "Formato", name: "format", widget: "select", options: ["Presencial","Virtual","Híbrido"] }
+      - { label: "Estado", name: "status", widget: "select", options: ["Abierto","Con inscripción","Por invitación","Completo","Cancelado","Reprogramado"] }
+      - { label: "Enlace de inscripción", name: "registrationUrl", widget: "string", required: false }
+      - { label: "Enlace de calendario", name: "calendarUrl", widget: "string", required: false }
+      - { label: "Imagen", name: "image", widget: "image", required: false }
+      - { label: "Borrador", name: "draft", widget: "boolean", default: true }
+      - { label: "Descripción", name: "body", widget: "markdown", required: false }

@@ -1,0 +1,65 @@
+﻿tipo,archivo_original,ruta_web,categoria,uso,texto_alternativo
+logo,09_Logos/01_logoprincipal.jpg,/assets/images/brand/logo-wellington-principal.webp,Marca,Logo principal,Logo oficial Wellington Arnaud 2028
+foto,perfil_principal.jpg,/assets/images/candidato/perfil-principal.webp,Portada,Hero principal,Retrato principal de Wellington Arnaud con la bandera dominicana al fondo
+foto,07_Actividades/01_actividades.jpg,/assets/images/actividades/actividad-01.webp,Actividades,Galería: Actividades institucionales,Wellington Arnaud conversa con representantes durante una actividad institucional.
+foto,07_Actividades/02_actividades.jpg,/assets/images/actividades/actividad-02.webp,Actividades,Galería: Actividades institucionales,Wellington Arnaud participa en una reunión institucional de trabajo.
+foto,07_Actividades/03_actividades.jpg,/assets/images/actividades/actividad-03.webp,Actividades,Galería: Actividades institucionales,Representantes participan en una reunión regional de coordinación gubernamental.
+foto,07_Actividades/04_actividades.jpg,/assets/images/actividades/actividad-04.webp,Actividades,Galería: Actividades institucionales,Wellington Arnaud saluda a un representante de seguridad durante una actividad pública.
+foto,01_Candidato/Perfil-01.jpg,/assets/images/candidato/perfil-01.webp,Wellington,Galería: Retratos oficiales y liderazgo,Retrato institucional de Wellington Arnaud sobre fondo azul.
+foto,01_Candidato/Perfil-02.jpg,/assets/images/candidato/perfil-02.webp,Wellington,Galería: Retratos oficiales y liderazgo,Retrato institucional de Wellington Arnaud con la bandera dominicana.
+foto,01_Candidato/Perfil-03.jpg,/assets/images/candidato/perfil-03.webp,Wellington,Galería: Retratos oficiales y liderazgo,Wellington Arnaud durante una exposición en un encuentro institucional.
+foto,01_Candidato/Perfil-04.jpg,/assets/images/candidato/perfil-04.webp,Wellington,Galería: Retratos oficiales y liderazgo,Wellington Arnaud presenta información en una sala de monitoreo.
+foto,01_Candidato/Perfil-05.jpg,/assets/images/candidato/perfil-05.webp,Wellington,Galería: Retratos oficiales y liderazgo,Wellington Arnaud dirige un mensaje desde un podio al aire libre.
+foto,01_Candidato/Perfil-06.jpg,/assets/images/candidato/perfil-06.webp,Wellington,Galería: Retratos oficiales y liderazgo,Wellington Arnaud durante una presentación institucional.
+foto,01_Candidato/Perfil-07.jpg,/assets/images/candidato/perfil-07.webp,Wellington,Galería: Retratos oficiales y liderazgo,Wellington Arnaud interviene desde un podio con la bandera dominicana.
+foto,01_Candidato/Perfil-08.jpg,/assets/images/candidato/perfil-08.webp,Wellington,Galería: Retratos oficiales y liderazgo,Wellington Arnaud sonríe durante una reunión de trabajo.
+foto,01_Candidato/Perfil-09.jpg,/assets/images/candidato/perfil-09.webp,Wellington,Galería: Retratos oficiales y liderazgo,Wellington Arnaud firma un documento durante una jornada de trabajo.
+foto,01_Candidato/Perfil-10.jpg,/assets/images/candidato/perfil-10.webp,Wellington,Galería: Retratos oficiales y liderazgo,Wellington Arnaud se dirige a una audiencia desde un escenario.
+foto,05_Comunidades/comyterritorios-01.jpg,/assets/images/comunidades/comunidad-01.webp,Comunidades,Galería: Comunidades y cercanía,Wellington Arnaud conversa con residentes desde un vehículo durante una visita comunitaria.
+foto,05_Comunidades/comyterritorios-02.jpg,/assets/images/comunidades/comunidad-02.webp,Comunidades,Galería: Comunidades y cercanía,Wellington Arnaud participa en una reunión comunitaria con residentes.
+foto,05_Comunidades/comyterritorios-03.jpg,/assets/images/comunidades/comunidad-03.webp,Comunidades,Galería: Comunidades y cercanía,Wellington Arnaud saluda afectuosamente a un residente durante un recorrido.
+foto,05_Comunidades/comyterritorios-04.jpg,/assets/images/comunidades/comunidad-04.webp,Comunidades,Galería: Comunidades y cercanía,Wellington Arnaud revisa un modelo de proyecto junto a representantes comunitarios.
+foto,05_Comunidades/comyterritorios-05.jpg,/assets/images/comunidades/comunidad-05.webp,Comunidades,Galería: Comunidades y cercanía,Wellington Arnaud comparte con una representante de una organización comunitaria.
+foto,05_Comunidades/comyterritorios-06.jpg,/assets/images/comunidades/comunidad-06.webp,Comunidades,Galería: Comunidades y cercanía,Wellington Arnaud conversa con residentes durante una visita comunitaria.
+foto,05_Comunidades/comyterritorios-07.jpg,/assets/images/comunidades/comunidad-07.webp,Comunidades,Galería: Comunidades y cercanía,Wellington Arnaud y una delegación observan una zona afectada junto a un cauce.
+foto,05_Comunidades/comyterritorios-08.jpg,/assets/images/comunidades/comunidad-08.webp,Comunidades,Galería: Comunidades y cercanía,Wellington Arnaud recorre una zona de obras acompañado por representantes locales.
+foto,05_Comunidades/comyterritorios-09.jpg,/assets/images/comunidades/comunidad-09.webp,Comunidades,Galería: Comunidades y cercanía,Wellington Arnaud conversa con un emprendedor durante una actividad comunitaria.
+foto,05_Comunidades/comyterritorios-10.jpg,/assets/images/comunidades/comunidad-10.webp,Comunidades,Galería: Comunidades y cercanía,Wellington Arnaud comparte con jóvenes y familias durante una actividad comunitaria.
+foto,08_Familia/01_familia.jpg,/assets/images/familia/familia-01.webp,Familia,Galería: Familia y valores,Wellington Arnaud comparte con su familia durante una actividad con ciudadanos.
+foto,08_Familia/02_familia.jpg,/assets/images/familia/familia-02.webp,Familia,Galería: Familia y valores,Wellington Arnaud comparte en una reunión familiar.
+foto,08_Familia/03_familia.jpg,/assets/images/familia/familia-03.webp,Familia,Galería: Familia y valores,Retrato familiar autorizado de Wellington Arnaud.
+foto,08_Familia/04_familia.jpg,/assets/images/familia/familia-04.webp,Familia,Galería: Familia y valores,Wellington Arnaud comparte con su familia durante una actividad pública.
+foto,04_Obras/obrasygestion-01.jpg,/assets/images/obras/obras-gestion-01.webp,Obras,Galería: Obras y resultados,Actividad institucional de inicio de una obra junto a representantes comunitarios.
+foto,04_Obras/obrasygestion-02.jpg,/assets/images/obras/obras-gestion-02.webp,Obras,Galería: Obras y resultados,Equipo institucional monitorea sistemas de infraestructura desde una sala de control.
+foto,04_Obras/obrasygestion-03.jpg,/assets/images/obras/obras-gestion-03.webp,Obras,Galería: Obras y resultados,Wellington Arnaud participa en una exposición vinculada con infraestructura y construcción.
+foto,04_Obras/obrasygestion-04.jpg,/assets/images/obras/obras-gestion-04.webp,Obras,Galería: Obras y resultados,Wellington Arnaud inspecciona una obra junto a personal técnico.
+foto,04_Obras/obrasygestion-05.jpg,/assets/images/obras/obras-gestion-05.webp,Obras,Galería: Obras y resultados,Vista de una obra de infraestructura en proceso de construcción.
+foto,04_Obras/obrasygestion-06.jpg,/assets/images/obras/obras-gestion-06.webp,Obras,Galería: Obras y resultados,Wellington Arnaud conversa con una representante durante una reunión técnica.
+foto,04_Obras/obrasygestion-07.jpg,/assets/images/obras/obras-gestion-07.webp,Obras,Galería: Obras y resultados,Equipo técnico revisa planos y modelos de un proyecto de infraestructura.
+foto,04_Obras/obrasygestion-08.jpg,/assets/images/obras/obras-gestion-08.webp,Obras,Galería: Obras y resultados,Wellington Arnaud participa en una actividad institucional junto a representantes locales.
+foto,04_Obras/obrasygestion-09.jpg,/assets/images/obras/obras-gestion-09.webp,Obras,Galería: Obras y resultados,Wellington Arnaud inspecciona una estructura de tratamiento de agua.
+foto,04_Obras/obrasygestion-10.jpg,/assets/images/obras/obras-gestion-10.webp,Obras,Galería: Obras y resultados,Actividad institucional en instalaciones de saneamiento y bombeo.
+foto,04_Obras/obrasygestion-11.jpg,/assets/images/obras/obras-gestion-11.webp,Obras,Galería: Obras y resultados,Equipo institucional revisa infraestructura desde una sala de monitoreo.
+foto,04_Obras/obrasygestion-12.jpg,/assets/images/obras/obras-gestion-12.webp,Obras,Galería: Obras y resultados,Wellington Arnaud recorre una obra de drenaje junto a trabajadores y residentes.
+foto,04_Obras/obrasygestion-13.jpg,/assets/images/obras/obras-gestion-13.webp,Obras,Galería: Obras y resultados,Wellington Arnaud participa en una inspección técnica en una zona de montaña.
+foto,04_Obras/obrasygestion-14.jpg,/assets/images/obras/obras-gestion-14.webp,Obras,Galería: Obras y resultados,Vista aérea de un desarrollo habitacional con infraestructura de almacenamiento de agua.
+foto,04_Obras/obrasygestion-15.jpg,/assets/images/obras/obras-gestion-15.webp,Obras,Galería: Obras y resultados,Wellington Arnaud recorre instalaciones de infraestructura hidráulica.
+foto,06_Prensa/01_prensa.jpg,/assets/images/prensa/prensa-01.webp,Prensa y entrevistas,Galería: Prensa y entrevistas,Wellington Arnaud ofrece declaraciones a medios de comunicación durante una visita de trabajo.
+foto,06_Prensa/02_prensa.jpg,/assets/images/prensa/prensa-02.webp,Prensa y entrevistas,Galería: Prensa y entrevistas,Wellington Arnaud interviene en una actividad institucional ante representantes de medios.
+foto,06_Prensa/03_prensa.jpg,/assets/images/prensa/prensa-03.webp,Prensa y entrevistas,Galería: Prensa y entrevistas,Wellington Arnaud presenta información durante una reunión técnica.
+foto,06_Prensa/04_prensa.jpg,/assets/images/prensa/prensa-04.webp,Prensa y entrevistas,Galería: Prensa y entrevistas,Wellington Arnaud participa en una entrevista de televisión.
+foto,Redes Sociales/01_redes.jpg,/assets/images/redes/redes-01.webp,Redes sociales,Galería: Comunicación y redes,Wellington Arnaud conversa con comunicadores durante una actividad.
+foto,Redes Sociales/02_redes.jpg,/assets/images/redes/redes-02.webp,Redes sociales,Galería: Comunicación y redes,Wellington Arnaud saluda a participantes durante un encuentro institucional.
+foto,Redes Sociales/03_redes.jpg,/assets/images/redes/redes-03.webp,Redes sociales,Galería: Comunicación y redes,Wellington Arnaud comparte con asistentes durante una actividad pública.
+foto,03_Territorio/01_Territorio.jpg,/assets/images/territorio/territorio-01.webp,Territorios,Galería: Territorio y gestión,Ciudadanos participan en una actividad pública de alcance territorial.
+foto,03_Territorio/02_Territorio.jpg,/assets/images/territorio/territorio-02.webp,Territorios,Galería: Territorio y gestión,Representantes institucionales y comunitarios participan en una actividad de proyecto.
+foto,03_Territorio/03_Territorio.jpg,/assets/images/territorio/territorio-03.webp,Territorios,Galería: Territorio y gestión,Wellington Arnaud y un equipo técnico supervisan una obra en construcción.
+foto,03_Territorio/04_Territorio.jpg,/assets/images/territorio/territorio-04.webp,Territorios,Galería: Territorio y gestión,Wellington Arnaud recorre un territorio acompañado por ciudadanos y autoridades.
+foto,03_Territorio/05_Territorio.jpg,/assets/images/territorio/territorio-05.webp,Territorios,Galería: Territorio y gestión,Wellington Arnaud inspecciona instalaciones de un sistema de tratamiento de agua.
+foto,02_Trayectoria/Trayectoria-01.jpg,/assets/images/trayectoria/trayectoria-01.webp,Trayectoria,Galería: Trayectoria pública,Wellington Arnaud comparte con representantes de una comunidad durante una actividad pública.
+foto,02_Trayectoria/Trayectoria-02.jpg,/assets/images/trayectoria/trayectoria-02.webp,Trayectoria,Galería: Trayectoria pública,Wellington Arnaud saluda a una ciudadana durante un recorrido comunitario.
+foto,02_Trayectoria/Trayectoria-03.jpg,/assets/images/trayectoria/trayectoria-03.webp,Trayectoria,Galería: Trayectoria pública,Wellington Arnaud participa en un encuentro político junto a otros asistentes.
+foto,02_Trayectoria/Trayectoria-04.jpg,/assets/images/trayectoria/trayectoria-04.webp,Trayectoria,Galería: Trayectoria pública,Wellington Arnaud comparte con participantes durante una actividad concurrida.
+foto,02_Trayectoria/Trayectoria-05.jpg,/assets/images/trayectoria/trayectoria-05.webp,Trayectoria,Galería: Trayectoria pública,Wellington Arnaud se dirige a una audiencia en un encuentro político.
+foto,02_Trayectoria/Trayectoria-06.jpg,/assets/images/trayectoria/trayectoria-06.webp,Trayectoria,Galería: Trayectoria pública,Wellington Arnaud avanza entre ciudadanos durante una actividad pública.
+foto,02_Trayectoria/Trayectoria-07.jpg,/assets/images/trayectoria/trayectoria-07.webp,Trayectoria,Galería: Trayectoria pública,Wellington Arnaud durante una intervención en un hemiciclo.

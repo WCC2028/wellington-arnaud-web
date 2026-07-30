@@ -1,0 +1,58 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+const posts = (await getCollection('noticias', ({data}) => !data.draft)).sort((a,b) => b.data.date.valueOf() - a.data.date.valueOf());
+const featured = posts.find(post => post.data.featured) ?? posts[0];
+const remaining = posts.filter(post => post.id !== featured?.id);
+const categories = [...new Set(posts.map(post => post.data.category))];
+---
+<BaseLayout title="Actualidad | Wellington Arnaud" description="Noticias, actividades, resultados, declaraciones y cobertura territorial de Wellington Arnaud.">
+  <section class="bg-brand-navy py-20 text-white">
+    <div class="container-site max-w-4xl"><p class="text-sm font-extrabold uppercase tracking-[.18em] text-white/65">Actualidad</p><h1 class="mt-4 font-display text-4xl font-black tracking-tight sm:text-5xl">Trabajo, territorio y visión de futuro</h1><p class="mt-5 text-lg text-white/70">Noticias propias, resultados verificables, recorridos, declaraciones y contenido de interés público.</p></div>
+  </section>
+
+  {featured && (
+    <section class="section-shell bg-brand-mist">
+      <div class="container-site grid overflow-hidden rounded-2xl bg-white shadow-soft lg:grid-cols-[1.15fr_.85fr]">
+        <a href={`/actualidad/${featured.slug}`} class="block overflow-hidden"><img src={featured.data.image} alt={featured.data.imageAlt} class="h-full min-h-[320px] w-full object-cover transition duration-300 hover:scale-[1.02]" /></a>
+        <div class="p-8 sm:p-10">
+          <p class="text-xs font-extrabold uppercase tracking-wider text-brand-red">Destacada · {featured.data.category}</p>
+          <h2 class="mt-4 font-display text-3xl font-black leading-tight text-brand-navy"><a href={`/actualidad/${featured.slug}`} class="hover:text-brand-blue">{featured.data.title}</a></h2>
+          <p class="mt-4 text-brand-ink/70">{featured.data.excerpt}</p>
+          <a href={`/actualidad/${featured.slug}`} class="btn-secondary mt-7">Leer noticia completa</a>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="section-shell">
+    <div class="container-site">
+      <div class="flex flex-col justify-between gap-5 md:flex-row md:items-end">
+        <div><p class="eyebrow">Archivo informativo</p><h2 class="section-title mt-3">Todas las publicaciones</h2></div>
+        {categories.length > 1 && <div class="flex flex-wrap gap-2" aria-label="Filtrar noticias"><button type="button" class="news-filter is-active" data-category="all">Todas</button>{categories.map(category => <button type="button" class="news-filter" data-category={category}>{category}</button>)}</div>}
+      </div>
+      {posts.length > 0 ? (
+        <div id="news-grid" class="mt-9 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {remaining.map(post => (
+            <article class="news-card card flex h-full flex-col overflow-hidden" data-category={post.data.category}>
+              <a href={`/actualidad/${post.slug}`}><img src={post.data.image} alt={post.data.imageAlt} class="aspect-[16/10] w-full object-cover" loading="lazy"/></a>
+              <div class="flex flex-1 flex-col p-6"><p class="text-xs font-extrabold uppercase tracking-wider text-brand-red">{post.data.category}</p><h3 class="mt-3 font-display text-xl font-black leading-tight text-brand-navy"><a href={`/actualidad/${post.slug}`}>{post.data.title}</a></h3><p class="mt-3 text-sm text-brand-ink/70">{post.data.excerpt}</p><a href={`/actualidad/${post.slug}`} class="mt-auto pt-5 text-sm font-extrabold text-brand-blue">Leer noticia →</a></div>
+            </article>
+          ))}
+        </div>
+      ) : <div class="card mt-9 p-8"><p class="font-bold text-brand-navy">No hay publicaciones disponibles.</p></div>}
+    </div>
+  </section>
+  <script is:inline>
+    document.querySelectorAll('.news-filter').forEach((button) => {
+      button.addEventListener('click', () => {
+        const category = button.dataset.category;
+        document.querySelectorAll('.news-filter').forEach(item => item.classList.remove('is-active'));
+        button.classList.add('is-active');
+        document.querySelectorAll('.news-card').forEach((card) => {
+          card.classList.toggle('hidden', category !== 'all' && card.dataset.category !== category);
+        });
+      });
+    });
+  </script>
+</BaseLayout>
