@@ -4,4 +4,4 @@ pages_build_output_dir = "dist"
 
 [vars]
 ALLOW_DEMO_SUBMISSIONS = "false"
-ALLOWED_ORIGIN = "https://wellingtonarnaud.com"
+ALLOWED_ORIGIN = "https://www.wellington.com.do"

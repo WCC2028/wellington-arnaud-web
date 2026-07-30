@@ -6,8 +6,8 @@ local_backend: true
 publish_mode: editorial_workflow
 media_folder: "public/assets/images/uploads"
 public_folder: "/assets/images/uploads"
-site_url: "https://wellingtonarnaud.com"
-display_url: "https://wellingtonarnaud.com"
+site_url: "https://www.wellington.com.do"
+display_url: "https://www.wellington.com.do"
 logo_url: "/assets/images/brand/logo-wellington-principal.webp"
 locale: "es"
 slug:

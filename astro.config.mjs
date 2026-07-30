@@ -3,7 +3,7 @@ import tailwind from '@astrojs/tailwind';
 import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
-  site: 'https://wellingtonarnaud.com',
+  site: 'https://www.wellington.com.do',
   output: 'static',
   integrations: [tailwind({ applyBaseStyles: false }), sitemap()],
   trailingSlash: 'never',

@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /admin/
 
-Sitemap: https://wellingtonarnaud.com/sitemap-index.xml
+Sitemap: https://www.wellington.com.do/sitemap-index.xml

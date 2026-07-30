@@ -23,7 +23,7 @@ const json = (data: unknown, status = 200, origin = '*') => new Response(JSON.st
 
 export const onRequestOptions: PagesFunction<Env> = async ({ env, request }) => {
   const origin = request.headers.get('Origin') || '';
-  const allowed = env.ALLOWED_ORIGIN || 'https://wellingtonarnaud.com';
+  const allowed = env.ALLOWED_ORIGIN || 'https://www.wellington.com.do';
   return new Response(null, { status: 204, headers: {
     'access-control-allow-origin': origin === allowed ? origin : allowed,
     'access-control-allow-methods': 'POST, OPTIONS',
@@ -34,7 +34,7 @@ export const onRequestOptions: PagesFunction<Env> = async ({ env, request }) => 
 
 export const onRequestPost: PagesFunction<Env> = async ({ env, request }) => {
   const origin = request.headers.get('Origin') || '';
-  const allowed = env.ALLOWED_ORIGIN || 'https://wellingtonarnaud.com';
+  const allowed = env.ALLOWED_ORIGIN || 'https://www.wellington.com.do';
   if (origin && origin !== allowed && !origin.startsWith('http://localhost:')) {
     return json({ message: 'Origen no autorizado.' }, 403, allowed);
   }
@@ -63,7 +63,7 @@ export const onRequestPost: PagesFunction<Env> = async ({ env, request }) => {
   const payload = {
     type: 'participation',
     submittedAt: new Date().toISOString(),
-    source: 'wellingtonarnaud.com',
+    source: 'www.wellington.com.do',
     firstName: String(body.firstName).trim().slice(0, 80),
     lastName: String(body.lastName).trim().slice(0, 80),
     phone: String(body.phone).trim().slice(0, 40),
