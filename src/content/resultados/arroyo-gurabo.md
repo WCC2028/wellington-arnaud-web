@@ -1,45 +1,52 @@
 ---
 order: 1
-title: "Saneamiento del arroyo Gurabo"
+title: "Saneamiento integral del Arroyo Gurabo"
 shortTitle: "Arroyo Gurabo"
 location: "Santiago"
-status: "Proyecto de saneamiento en desarrollo"
-summary: "Una intervención ambiental y social orientada a reducir contaminación, recuperar el entorno y dignificar comunidades vinculadas al arroyo Gurabo."
+status: "Tercera etapa en desarrollo"
+summary: "Intervención integral de saneamiento, recuperación ambiental y transformación urbana que beneficia a comunidades de Santiago y protege la cuenca del río Yaque del Norte."
 image: "/assets/images/obras/obras-gestion-12.webp"
 imageAlt: "Wellington Arnaud recorre una obra de drenaje junto a trabajadores y residentes"
 metrics:
-  - value: "43 %"
-    label: "reducción estimada de la contaminación que llega al río Yaque del Norte, según comunicación oficial de junio de 2026"
-  - value: "Santiago"
-    label: "territorio de impacto directo"
+  - value: "+RD$3,265 MM"
+    label: "de inversión acumulada"
+  - value: "+12,000"
+    label: "familias impactadas directamente"
+  - value: "+900,000"
+    label: "personas beneficiadas indirectamente"
+  - value: "+1,200"
+    label: "familias reubicadas"
 gallery:
   - src: "/assets/images/obras/obras-gestion-12.webp"
-    alt: "Imagen relacionada con información oficial del inapa sobre el saneamiento del arroyo gurabo"
-    caption: "Seguimiento visual del proyecto y su impacto territorial."
+    alt: "Recorrido de supervisión en el proyecto de saneamiento del Arroyo Gurabo"
+    caption: "Supervisión territorial de las obras de saneamiento y recuperación ambiental."
   - src: "/assets/images/obras/obras-gestion-05.webp"
-    alt: "Imagen relacionada con información oficial del inapa sobre el saneamiento del arroyo gurabo"
-    caption: "Seguimiento visual del proyecto y su impacto territorial."
+    alt: "Infraestructura vinculada al saneamiento del Arroyo Gurabo"
+    caption: "Intervenciones físicas para mejorar el manejo de las aguas residuales."
   - src: "/assets/images/comunidades/comunidad-07.webp"
-    alt: "Imagen relacionada con información oficial del inapa sobre el saneamiento del arroyo gurabo"
-    caption: "Seguimiento visual del proyecto y su impacto territorial."
+    alt: "Encuentro comunitario relacionado con la intervención del Arroyo Gurabo"
+    caption: "Participación comunitaria en el proceso de transformación del entorno."
 sources:
-  - label: "Información oficial del INAPA sobre el saneamiento del arroyo Gurabo"
-    url: "https://inapa.gob.do/category/noticias/"
-sourceNote: "La ficha pública debe mantenerse vinculada a informes de supervisión, avances físico y financiero y comunicaciones oficiales del INAPA."
+  - label: "Proyecto de saneamiento integral del Arroyo Gurabo — INAPA"
+    url: "https://inapa.gob.do/arroyo-gurabo/sobre-arroyo-gurabo/"
+  - label: "Segunda etapa del saneamiento del Arroyo Gurabo — INAPA"
+    url: "https://inapa.gob.do/wp-content/uploads/2024/05/INAUGURACION-SEGUNDA-ETAPA-DE-SANEAMIENTO-ARROYO-GURABO.pdf"
+  - label: "Avances del saneamiento del Arroyo Gurabo — Presidencia de la República"
+    url: "https://presidencia.gob.do/noticias/presidente-abinader-presenta-avances-del-saneamiento-del-arroyo-gurabo-inversion-supera-rd"
 draft: false
 ---
-## El problema que enfrenta
+## Una transformación ambiental que devuelve dignidad
 
-El arroyo Gurabo ha sido durante años un receptor de aguas residuales, residuos sólidos y descargas que afectan a comunidades cercanas y al río Yaque del Norte. La solución requiere infraestructura, recuperación ambiental y trabajo social sostenido.
+Bajo la dirección de Wellington Arnaud al frente del INAPA, el saneamiento del Arroyo Gurabo se desarrolla como una intervención integral para transformar uno de los entornos históricamente más vulnerables de Santiago. El proyecto combina recuperación ambiental, manejo de aguas residuales y pluviales, reubicación de familias y creación de espacios públicos seguros.
 
-## La intervención
+## Infraestructura para proteger el río Yaque del Norte
 
-El proyecto integra colectores, redes, drenaje, saneamiento y acciones de recuperación del entorno. Su valor no se limita a la obra física: busca reducir riesgos sanitarios, mejorar la convivencia y recuperar espacios para las comunidades.
+Como parte de la segunda etapa fueron instaladas dos tuberías de 16 pulgadas para recoger las aguas residuales que anteriormente desembocaban directamente en el arroyo y conducirlas hacia el colector conectado con la planta de tratamiento de Rafey. La intervención también comprende recuperación del cauce, construcción de redes de saneamiento y mejoras en el acceso al agua potable.
 
-## Impacto esperado
+## Alcance social y territorial
 
-La comunicación oficial de junio de 2026 indicó una contribución estimada del 43 % a la reducción de la contaminación que llega al río Yaque del Norte. La cifra debe publicarse con su fecha y fuente, y actualizarse cuando existan mediciones finales.
+Con una inversión acumulada superior a los RD$3,265 millones, el proyecto ha impactado directamente a más de 12,000 familias e indirectamente a más de 900,000 personas. Más de 1,200 familias han sido reubicadas, mientras la intervención alcanza 19 comunidades, 2.6 kilómetros de canal y más de 8 kilómetros de redes para el manejo de aguas residuales.
 
-## Seguimiento responsable
+## Espacios recuperados para Santiago
 
-Mientras el proyecto permanezca en desarrollo, la web debe diferenciar claramente lo ejecutado, lo pendiente y los resultados estimados. No se presentará como concluido hasta contar con la documentación de recepción correspondiente.
+Las dos primeras etapas incorporaron aproximadamente 52,000 metros cuadrados de áreas verdes, junto con parques lineales, espacios deportivos, recreativos y educativos, ciclovías y entornos más seguros para las familias. La tercera etapa continúa avanzando para ampliar el alcance social, urbano y medioambiental del proyecto.

@@ -58,7 +58,7 @@ const resultados = defineCollection({
   schema:z.object({
     order:z.number().int().min(1), title:z.string(), shortTitle:z.string(), location:z.string(), status:z.string(), summary:z.string(),
     image:z.string(), imageAlt:z.string(), gallery:z.array(z.object({src:z.string(),alt:z.string(),caption:z.string().optional()})).default([]),
-    metrics:z.array(z.object({value:z.string(),label:z.string()})).default([]), sourceNote:z.string(),
+    metrics:z.array(z.object({value:z.string(),label:z.string()})).default([]), sourceNote:z.string().optional(),
     sources:z.array(z.object({label:z.string(),url:z.string().url()})).default([]), draft:z.boolean().default(false)
   })
 });
