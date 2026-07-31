@@ -19,5 +19,5 @@ sections:
   - title: "7. Enlaces externos"
     text: "Los enlaces a redes sociales, medios y YouTube conducen a plataformas con términos y políticas propios."
   - title: "8. Contacto"
-    text: "Las consultas generales pueden dirigirse a contacto@wellingtonarnaud.com."
+    text: "Las consultas generales pueden dirigirse a contacto@wellington.com.do."
 ---

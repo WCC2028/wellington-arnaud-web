@@ -15,7 +15,7 @@ sections:
   - title: "5. Conservación"
     text: "Los datos se conservarán únicamente durante el período necesario para atender las finalidades informadas, con revisiones periódicas y mecanismos de eliminación o anonimización."
   - title: "6. Derechos y solicitudes"
-    text: "Las personas podrán solicitar información, corrección, retiro del consentimiento o eliminación mediante privacidad@wellingtonarnaud.com."
+    text: "Las personas podrán solicitar información, corrección, retiro del consentimiento o eliminación mediante contacto@wellington.com.do."
   - title: "7. Menores"
     text: "Los formularios no están diseñados para recopilar deliberadamente datos personales de menores sin autorización y controles adicionales."
   - title: "8. Cambios"

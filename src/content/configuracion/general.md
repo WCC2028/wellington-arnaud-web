@@ -22,7 +22,7 @@ navigation:
     url: "/multimedia"
 footerStatement: "Wellington es la Unidad, es el Progreso. Experiencia que une. Gestión que transforma."
 footerPoliticalLine: "Un proyecto de cercanía, planificación y resultados para la República Dominicana."
-contactEmail: "contacto@wellingtonarnaud.com"
+contactEmail: "contacto@wellington.com.do"
 socials:
   - label: "YouTube"
     url: "https://www.youtube.com/@WellingtonArnaud"
