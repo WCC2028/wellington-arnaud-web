@@ -14,7 +14,9 @@ heroImageAlt: "Equipo institucional da seguimiento a proyectos desde una sala de
 heroVideoUrl: "https://media.wellington.com.do/videos/arroyo-gurabo-santiago.mp4"
 heroVideoPoster: "https://media.wellington.com.do/posters/arroyo-gurabo-poster.webp"
 heroVideoTitle: "Transformación integral del Arroyo Gurabo en Santiago"
-heroVideoButtonLabel: "Ver la transformación"
+heroProjectButtonLabel: "Conocer el proyecto"
+heroProjectButtonUrl: "/resultados/arroyo-gurabo/"
+heroVideoButtonLabel: "Ver video"
 
 heroStats:
   - value: "+900,000"
