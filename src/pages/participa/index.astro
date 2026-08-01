@@ -26,7 +26,7 @@ const localPreview = import.meta.env.DEV;
           <input type="text" name="website" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
           <label class="flex gap-3 text-sm text-brand-ink/75"><input type="checkbox" name="consent" required value="yes" class="mt-1" /><span>Acepto el tratamiento de mis datos para gestionar esta solicitud y recibir comunicaciones relacionadas con el proyecto. <a href="/privacidad" class="font-bold text-brand-blue underline">Ver privacidad</a>.</span></label>
           <label class="flex gap-3 text-sm text-brand-ink/75"><input type="checkbox" name="conduct" required value="yes" class="mt-1" /><span>Acepto un código de conducta basado en respeto, veracidad, no agresión y protección de la información privada.</span></label>
-          {!localPreview && <div class="cf-turnstile" data-sitekey={turnstileKey}></div>}
+          {!localPreview && <div class="cf-turnstile" data-sitekey={turnstileKey} data-appearance="interaction-only"></div>}
           {localPreview && <p class="rounded-xl bg-brand-sky p-4 text-sm font-bold text-brand-navy">Modo local de prueba: se validará el formulario, pero no se enviarán ni almacenarán datos.</p>}
           <button type="submit" class="btn-primary">Enviar inscripción</button><p id="form-status" class="text-sm font-bold" role="status" aria-live="polite"></p>
         </form>
