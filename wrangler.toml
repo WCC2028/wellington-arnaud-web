@@ -2,6 +2,11 @@ name = "wellington-arnaud-web"
 compatibility_date = "2026-07-01"
 pages_build_output_dir = "dist"
 
+[[d1_databases]]
+binding = "PARTICIPATION_DB"
+database_name = "wellington-participacion"
+database_id = "ff9de371-6663-47f1-afac-725b6619b663"
+
 [vars]
 ALLOW_DEMO_SUBMISSIONS = "false"
 ALLOWED_ORIGIN = "https://www.wellington.com.do"
