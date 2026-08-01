@@ -5,3 +5,4 @@ pages_build_output_dir = "dist"
 [vars]
 ALLOW_DEMO_SUBMISSIONS = "false"
 ALLOWED_ORIGIN = "https://www.wellington.com.do"
+PUBLIC_TURNSTILE_SITE_KEY = "0x4AAAAAAECjrXTHHN4s_vLV"
